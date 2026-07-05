@@ -37,7 +37,7 @@ class EwsController extends Controller
 
         $status = $request->input('status');
         if ($status) {
-            $query->where('combined_fraud_status', $status);
+            $query->where('final_alert', $status);
         }
 
         $weakT3 = $request->input('weak_t3');
@@ -59,7 +59,7 @@ class EwsController extends Controller
         $stats = [
             'total_companies' => EwsRecord::distinct('kode')->count('kode'),
             'total_records' => EwsRecord::count(),
-            'high_risk_count' => EwsRecord::where('combined_fraud_status', 'High')->count(),
+            'high_risk_count' => EwsRecord::where('final_alert', 'High')->count(),
             'avg_combined_score' => round(EwsRecord::avg('combined_fraud_score') ?? 0, 2),
             'avg_narrative_risk' => round(EwsRecord::avg('narrative_risk_score') ?? 0, 2),
             'avg_financial_risk' => round(EwsRecord::avg('financial_risk_score') ?? 0, 2),
@@ -68,8 +68,8 @@ class EwsController extends Controller
         ];
 
         // 3. Analytics for Charts
-        $riskDistribution = EwsRecord::select('combined_fraud_status', DB::raw('count(*) as count'))
-            ->groupBy('combined_fraud_status')
+        $riskDistribution = EwsRecord::select('final_alert as combined_fraud_status', DB::raw('count(*) as count'))
+            ->groupBy('final_alert')
             ->get()
             ->pluck('count', 'combined_fraud_status')
             ->toArray();
@@ -83,7 +83,7 @@ class EwsController extends Controller
 
         $sectorAnalysis = EwsRecord::select('sektor')
             ->selectRaw('count(*) as total')
-            ->selectRaw('sum(case when combined_fraud_status = "High" then 1 else 0 end) as high_risk')
+            ->selectRaw('sum(case when final_alert = "High" then 1 else 0 end) as high_risk')
             ->selectRaw('avg(combined_fraud_score) as avg_score')
             ->groupBy('sektor')
             ->orderBy('avg_score', 'desc')
@@ -836,6 +836,7 @@ class EwsController extends Controller
             'financial_risk_score' => $resData['scores']['financial_risk_score'],
             'combined_fraud_score' => $resData['scores']['combined_fraud_score'],
             'combined_fraud_status' => $resData['scores']['combined_fraud_status'],
+            'final_alert' => $resData['scores']['final_alert'] ?? $resData['scores']['combined_fraud_status'],
             
             // Weak Labeling
             'weak_score' => $resData['weak_labeling']['weak_score'],

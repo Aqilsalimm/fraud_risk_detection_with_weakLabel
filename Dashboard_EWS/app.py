@@ -797,6 +797,15 @@ async def upload_predict(
         }).sort_values("abs_shap", ascending=False)
         top_drivers_a = local_df_a.head(5).to_dict(orient="records")
         
+        # Determine final_alert
+        fraud_probability_percent = max(prob_a, prob_b) * 100
+        if fraud_probability_percent >= 75:
+            final_alert = "High"
+        elif weak_score >= 4:
+            final_alert = "High"
+        else:
+            final_alert = combined_fraud_status
+        
         # Generate AI Commentary using Gemini
         metrics_dict = {
             "m_score": m_score,
@@ -879,7 +888,8 @@ async def upload_predict(
                 "readability_scaled": readability_scaled,
                 "narrative_risk_score": narrative_risk_score,
                 "combined_fraud_score": combined_fraud_score,
-                "combined_fraud_status": combined_fraud_status
+                "combined_fraud_status": combined_fraud_status,
+                "final_alert": final_alert
             },
             "weak_labeling": {
                 "rule1": rule1,

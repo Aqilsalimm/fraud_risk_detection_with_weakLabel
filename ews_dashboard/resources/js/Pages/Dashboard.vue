@@ -387,6 +387,7 @@ const calculateStrokeOffset = (score, radius) => {
                                     <th scope="col" class="px-4 py-3.5 text-center text-xs font-bold text-slate-400 uppercase tracking-wider">Financial Risk</th>
                                     <th scope="col" class="px-4 py-3.5 text-center text-xs font-bold text-slate-400 uppercase tracking-wider">Narrative Risk</th>
                                     <th scope="col" class="px-4 py-3.5 text-center text-xs font-bold text-slate-400 uppercase tracking-wider">Combined Risk</th>
+                                    <th scope="col" class="px-4 py-3.5 text-center text-xs font-bold text-slate-400 uppercase tracking-wider">Final Alert</th>
                                     <th scope="col" class="px-4 py-3.5 text-center text-xs font-bold text-slate-400 uppercase tracking-wider">Model A (T3)</th>
                                     <th scope="col" class="px-4 py-3.5 text-center text-xs font-bold text-slate-400 uppercase tracking-wider">Model B (T2)</th>
                                     <th scope="col" class="relative px-6 py-3.5">
@@ -445,6 +446,23 @@ const calculateStrokeOffset = (score, radius) => {
                                             <span v-else class="text-[9px] px-2 py-0.5 rounded-full font-bold bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 uppercase tracking-wider">Low</span>
                                         </div>
                                     </td>
+                                    <!-- Final Alert Badge -->
+                                    <td class="px-4 py-4 whitespace-nowrap text-center">
+                                        <div class="flex flex-col items-center justify-center">
+                                            <span v-if="record.final_alert === 'High' || record.final_alert === 'Critical'" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-500/15 text-rose-600 border border-rose-200/50 dark:bg-rose-900/35 dark:text-rose-400 dark:border-rose-900/50 shadow-sm animate-pulse whitespace-nowrap">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                                High Risk Outlier
+                                            </span>
+                                            <span v-else-if="record.final_alert === 'Medium'" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/10 text-amber-600 border border-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:border-amber-900/50 whitespace-nowrap">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                                Medium Risk
+                                            </span>
+                                            <span v-else class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 border border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-400 dark:border-emerald-900/50 whitespace-nowrap">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                                Low Risk
+                                            </span>
+                                        </div>
+                                    </td>
                                     <!-- Weak Label T3 (Model A) -->
                                     <td class="px-4 py-4 whitespace-nowrap text-center">
                                         <span v-if="record.weak_label_t3 === 1" class="inline-flex items-center justify-center px-2 py-1 text-[10px] font-bold leading-none bg-rose-100 text-rose-700 dark:bg-rose-900/35 dark:text-rose-400 rounded-lg border border-rose-200/50 dark:border-rose-900/50">
@@ -475,7 +493,7 @@ const calculateStrokeOffset = (score, radius) => {
                                     </td>
                                 </tr>
                                 <tr v-if="records.data.length === 0">
-                                    <td colspan="11" class="px-6 py-10 text-center text-slate-400 text-sm font-semibold">
+                                    <td colspan="12" class="px-6 py-10 text-center text-slate-400 text-sm font-semibold">
                                         No companies found matching the specified filters.
                                     </td>
                                 </tr>

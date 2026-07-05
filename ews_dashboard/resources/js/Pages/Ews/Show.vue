@@ -97,7 +97,7 @@ const formatDouble = (num, decimals = 4) => {
                     <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-slate-700/50 shadow-sm flex flex-col justify-between md:col-span-2">
                         <div>
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Combined EWS Fraud Score</span>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Combined EWS Score (Rule-Based)</span>
                                 <span :class="`text-xs font-bold px-3 py-0.5 rounded-full border ${getRiskStatusClass(record.combined_fraud_status)}`">
                                     {{ record.combined_fraud_status }} Risk
                                 </span>
@@ -126,54 +126,59 @@ const formatDouble = (num, decimals = 4) => {
                                 <span>HIGH (60-100)</span>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- FastAPI XGBoost Model Live Integration Status -->
-                        <div v-if="mlApiAvailable" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3 bg-indigo-50/50 dark:bg-indigo-900/10 rounded-xl border border-indigo-100 dark:border-indigo-900/30 flex items-center justify-between shadow-sm">
-                                <div>
-                                    <span class="text-[9px] font-bold text-slate-400 block uppercase">Model B (t2 >= 2)</span>
-                                    <span class="text-xs font-bold text-slate-800 dark:text-slate-100">
-                                        {{ mlModelBPrediction === 1 ? '🔴 High Risk Outlier' : '🟢 Low Risk Normal' }}
-                                    </span>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-[9px] font-bold text-slate-400 block uppercase">Probability</span>
-                                    <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
-                                        {{ mlModelBProbability }}%
-                                    </span>
-                                </div>
+                    <!-- EWS Final Alert Card -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-slate-700/50 shadow-sm flex flex-col justify-between md:col-span-2 relative overflow-hidden">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">EWS Final Alert (Combined Intelligence)</span>
+                                <span v-if="record.final_alert === 'High' || record.final_alert === 'Critical'" class="flex h-2.5 w-2.5 relative">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
+                                </span>
                             </div>
-
-                            <div class="p-3 bg-fuchsia-50/50 dark:bg-fuchsia-900/10 rounded-xl border border-fuchsia-100 dark:border-fuchsia-900/30 flex items-center justify-between shadow-sm">
-                                <div>
-                                    <span class="text-[9px] font-bold text-slate-400 block uppercase">Model A (t3 >= 3)</span>
-                                    <span class="text-xs font-bold text-slate-800 dark:text-slate-100">
-                                        {{ mlModelAPrediction === 1 ? '🔴 High Risk Outlier' : '🟢 Low Risk Normal' }}
-                                    </span>
+                            
+                            <div class="flex items-start gap-4 mt-4">
+                                <div v-if="record.final_alert === 'High' || record.final_alert === 'Critical'" class="p-3 bg-rose-500/10 text-rose-600 rounded-2xl dark:bg-rose-900/35 dark:text-rose-400 border border-rose-100 dark:border-rose-900/50 shadow-inner">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                                 </div>
-                                <div class="text-right">
-                                    <span class="text-[9px] font-bold text-slate-400 block uppercase">Probability</span>
-                                    <span class="text-xs font-extrabold text-fuchsia-600 dark:text-fuchsia-400">
-                                        {{ mlModelAProbability }}%
-                                    </span>
+                                <div v-else-if="record.final_alert === 'Medium'" class="p-3 bg-amber-500/10 text-amber-600 rounded-2xl dark:bg-amber-900/35 dark:text-amber-400 border border-amber-100 dark:border-amber-900/50 shadow-inner">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                </div>
+                                <div v-else class="p-3 bg-emerald-500/10 text-emerald-600 rounded-2xl dark:bg-emerald-900/35 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/50 shadow-inner">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                                </div>
+                                
+                                <div class="flex-1">
+                                    <div class="text-2xl font-black text-slate-800 dark:text-slate-50 flex items-center gap-2">
+                                        <span v-if="record.final_alert === 'High' || record.final_alert === 'Critical'" class="text-rose-600 dark:text-rose-400">🔴 High Risk Outlier</span>
+                                        <span v-else-if="record.final_alert === 'Medium'" class="text-amber-600 dark:text-amber-400">🟡 Medium Risk</span>
+                                        <span v-else class="text-emerald-600 dark:text-emerald-400">🟢 Low Risk Normal</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                                        <span v-if="record.final_alert === 'High' || record.final_alert === 'Critical'">
+                                            Flagged due to machine learning probability &ge; 75% or &ge; 4 active weak labeling audit rules.
+                                        </span>
+                                        <span v-else-if="record.final_alert === 'Medium'">
+                                            Moderate risk detected. Rule-based scores indicate caution, but ML classifiers remain normal.
+                                        </span>
+                                        <span v-else>
+                                            Safe parameters. Low combined rule-based score and low machine learning fraud probability.
+                                        </span>
+                                    </p>
                                 </div>
                             </div>
                         </div>
-                        <div v-else class="mt-4 p-3 bg-slate-50 dark:bg-slate-850 rounded-xl border border-slate-200/50 dark:border-slate-700/50 flex items-center justify-between">
-                            <div>
-                                <span class="text-[9px] font-bold text-slate-400 block uppercase">XGBoost ML Models A & B prediction</span>
-                                <span class="text-xs text-slate-500 font-bold">
-                                    FastAPI Prediction Server Offline (Using DB Fallbacks)
-                                </span>
-                            </div>
-                            <span class="text-[9px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300">
-                                DB Fallback
-                            </span>
+                        
+                        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/50 flex justify-between items-center text-[10px] font-bold text-slate-400">
+                            <span>ML PROBABILITY: {{ Math.round(Math.max(mlModelAProbability || 0, mlModelBProbability || 0)) }}%</span>
+                            <span>WEAK RULES TRIGGERED: {{ record.weak_score }}/5</span>
                         </div>
                     </div>
 
                     <!-- Financial score weight -->
-                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-slate-700/50 shadow-sm relative overflow-hidden">
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-slate-700/50 shadow-sm relative overflow-hidden md:col-span-2">
                         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Financial Risk Score</span>
                         <div class="mt-3 flex items-baseline gap-2">
                             <h2 class="text-3xl font-extrabold text-slate-800 dark:text-slate-100">
@@ -187,7 +192,7 @@ const formatDouble = (num, decimals = 4) => {
                     </div>
 
                     <!-- Narrative score weight -->
-                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-slate-700/50 shadow-sm relative overflow-hidden">
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-100 dark:border-slate-700/50 shadow-sm relative overflow-hidden md:col-span-2">
                         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Narrative Risk Score</span>
                         <div class="mt-3 flex items-baseline gap-2">
                             <h2 class="text-3xl font-extrabold text-slate-800 dark:text-slate-100">

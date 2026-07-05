@@ -194,8 +194,8 @@
     <div class="section-title">Risk Score Summary</div>
     <table class="card-table">
         <tr>
-            <td class="card-td" style="width: 50%;">
-                <div style="font-weight: bold; font-size: 9px; color: #64748b; text-transform: uppercase;">Combined EWS Fraud Score</div>
+            <td class="card-td" style="width: 35%;">
+                <div style="font-weight: bold; font-size: 9px; color: #64748b; text-transform: uppercase;">Combined EWS Score (Rule-Based)</div>
                 <div class="score-large">{{ number_format($record->combined_fraud_score, 1) }}%</div>
                 <div>
                     <span class="badge @if($record->combined_fraud_status === 'High') badge-high @elseif($record->combined_fraud_status === 'Medium') badge-medium @else badge-low @endif">
@@ -206,21 +206,35 @@
                     Dihitung dengan bobot 70% Financial Risk Score dan 30% Narrative Text Risk Score.
                 </p>
             </td>
-            <td class="card-td" style="width: 25%;">
-                <div style="font-weight: bold; font-size: 9px; color: #64748b; text-transform: uppercase;">Financial Risk Score</div>
-                <div class="score-large" style="font-size: 24px; margin: 12px 0;">{{ number_format($record->financial_risk_score, 1) }}%</div>
-                <div class="text-muted" style="margin-top: 14px;">Bobot: 70%</div>
-                <p class="text-muted" style="margin-top: 4px; line-height: 1.3;">
-                    Agregasi dari Beneish M-Score & Isolation Forest.
+            <td class="card-td" style="width: 35%;">
+                <div style="font-weight: bold; font-size: 9px; color: #64748b; text-transform: uppercase;">EWS Final Alert (Combined Intelligence)</div>
+                <div class="score-large" style="font-size: 20px; margin: 12px 0;">
+                    @if($record->final_alert === 'High' || $record->final_alert === 'Critical')
+                        🔴 High Risk Outlier
+                    @elseif($record->final_alert === 'Medium')
+                        🟡 Medium Risk
+                    @else
+                        🟢 Low Risk Normal
+                    @endif
+                </div>
+                <div>
+                    <span class="badge @if($record->final_alert === 'High' || $record->final_alert === 'Critical') badge-high @elseif($record->final_alert === 'Medium') badge-medium @else badge-low @endif">
+                        {{ $record->final_alert ?? $record->combined_fraud_status }}
+                    </span>
+                </div>
+                <p class="text-muted" style="margin-top: 10px; line-height: 1.4;">
+                    Triggered High jika ML Probability &ge; 75% atau Aturan Weak Labeling &ge; 4.
                 </p>
             </td>
-            <td class="card-td" style="width: 25%;">
-                <div style="font-weight: bold; font-size: 9px; color: #64748b; text-transform: uppercase;">Narrative Risk Score</div>
-                <div class="score-large" style="font-size: 24px; margin: 12px 0;">{{ number_format($record->narrative_risk_score, 1) }}%</div>
+            <td class="card-td" style="width: 15%;">
+                <div style="font-weight: bold; font-size: 9px; color: #64748b; text-transform: uppercase;">Financial Risk</div>
+                <div class="score-large" style="font-size: 20px; margin: 12px 0;">{{ number_format($record->financial_risk_score, 1) }}%</div>
+                <div class="text-muted" style="margin-top: 14px;">Bobot: 70%</div>
+            </td>
+            <td class="card-td" style="width: 15%;">
+                <div style="font-weight: bold; font-size: 9px; color: #64748b; text-transform: uppercase;">Narrative Risk</div>
+                <div class="score-large" style="font-size: 20px; margin: 12px 0;">{{ number_format($record->narrative_risk_score, 1) }}%</div>
                 <div class="text-muted" style="margin-top: 14px;">Bobot: 30%</div>
-                <p class="text-muted" style="margin-top: 4px; line-height: 1.3;">
-                    Kombinasi Sentiment, Risk Words, dan Readability.
-                </p>
             </td>
         </tr>
     </table>
