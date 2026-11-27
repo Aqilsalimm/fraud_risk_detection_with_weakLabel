@@ -61,6 +61,11 @@ class SyncFinalAlerts extends Command
                     }
                     
                     $record->final_alert = $final_alert;
+                    if (isset($data['scores'])) {
+                        $record->sentiment_scaled = $data['scores']['sentiment_scaled'] ?? null;
+                        $record->risk_words_scaled = $data['scores']['risk_words_scaled'] ?? null;
+                        $record->readability_scaled = $data['scores']['readability_scaled'] ?? null;
+                    }
                     $record->save();
                     
                     $this->line("Synced record {$record->kode} ({$record->tahun}): Final Alert = {$final_alert} (Max Prob: " . round($max_prob, 2) . "%, Weak: {$weak_score})");

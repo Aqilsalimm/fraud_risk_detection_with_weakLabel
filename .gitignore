@@ -23,3 +23,8 @@ venv/
 
 # Exclude Jupyter Notebook checkpoints
 .ipynb_checkpoints/
+
+# Exclude PUI-PT Dist
+/PUI-PT-Dist/
+
+bypass_spreadsheet.py

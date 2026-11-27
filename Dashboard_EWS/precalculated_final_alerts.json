@@ -1,0 +1,9800 @@
+[
+  {
+    "id": 1,
+    "kode": "AALI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 2,
+    "kode": "AALI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 3,
+    "kode": "AALI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 4,
+    "kode": "ABBA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 5,
+    "kode": "ABBA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 6,
+    "kode": "ABBA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 7,
+    "kode": "ABMM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 8,
+    "kode": "ABMM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 9,
+    "kode": "ABMM",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 10,
+    "kode": "ACES",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 11,
+    "kode": "ACES",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 12,
+    "kode": "ACES",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 13,
+    "kode": "ADCP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 14,
+    "kode": "ADCP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 15,
+    "kode": "ADCP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 16,
+    "kode": "ADES",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 17,
+    "kode": "ADES",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 18,
+    "kode": "ADES",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 19,
+    "kode": "ADHI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 20,
+    "kode": "ADHI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 21,
+    "kode": "ADHI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 22,
+    "kode": "ADMG",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 23,
+    "kode": "ADMG",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 24,
+    "kode": "ADMG",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 25,
+    "kode": "ADMR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 26,
+    "kode": "ADMR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 27,
+    "kode": "ADMR",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 28,
+    "kode": "ADRO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 29,
+    "kode": "ADRO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 30,
+    "kode": "ADRO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 31,
+    "kode": "AGAR",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 32,
+    "kode": "AGAR",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 33,
+    "kode": "AGAR",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 34,
+    "kode": "AGII",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 35,
+    "kode": "AGII",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 36,
+    "kode": "AISA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 37,
+    "kode": "AISA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 38,
+    "kode": "AISA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 39,
+    "kode": "AKPI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 40,
+    "kode": "AKPI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 41,
+    "kode": "AKPI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 42,
+    "kode": "AKRA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 43,
+    "kode": "AKRA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 44,
+    "kode": "AKRA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 45,
+    "kode": "AKSI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 46,
+    "kode": "AKSI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 47,
+    "kode": "AKSI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 48,
+    "kode": "ALDO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 49,
+    "kode": "ALDO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 50,
+    "kode": "ALDO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 51,
+    "kode": "ALKA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 52,
+    "kode": "ALKA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 53,
+    "kode": "ALKA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 54,
+    "kode": "ALMI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 55,
+    "kode": "ALMI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 56,
+    "kode": "ALMI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 57,
+    "kode": "AMAN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 58,
+    "kode": "AMAN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 59,
+    "kode": "AMAN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 60,
+    "kode": "AMFG",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 61,
+    "kode": "AMFG",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 62,
+    "kode": "AMFG",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 63,
+    "kode": "AMIN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 64,
+    "kode": "AMIN",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 65,
+    "kode": "AMIN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 66,
+    "kode": "AMRT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 67,
+    "kode": "AMRT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 68,
+    "kode": "AMRT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 69,
+    "kode": "ANDI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 70,
+    "kode": "ANDI",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 71,
+    "kode": "ANDI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 72,
+    "kode": "ANJT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 73,
+    "kode": "ANJT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 74,
+    "kode": "ANJT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 75,
+    "kode": "ANTM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 76,
+    "kode": "ANTM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 77,
+    "kode": "ANTM",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 78,
+    "kode": "APEX",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 79,
+    "kode": "APEX",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 80,
+    "kode": "APEX",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 81,
+    "kode": "APII",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 82,
+    "kode": "APII",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 83,
+    "kode": "APII",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 84,
+    "kode": "APLI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 85,
+    "kode": "APLI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 86,
+    "kode": "APLI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 87,
+    "kode": "APLN",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 88,
+    "kode": "APLN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 89,
+    "kode": "APLN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 90,
+    "kode": "ARCI",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 91,
+    "kode": "ARCI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 92,
+    "kode": "ARCI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 93,
+    "kode": "ARGO",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 94,
+    "kode": "ARGO",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 95,
+    "kode": "ARGO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 96,
+    "kode": "ARII",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 97,
+    "kode": "ARII",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 98,
+    "kode": "ARII",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 99,
+    "kode": "ARKA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 100,
+    "kode": "ARKA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 101,
+    "kode": "ARKA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 102,
+    "kode": "ARKO",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 103,
+    "kode": "ARKO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 104,
+    "kode": "ARKO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 105,
+    "kode": "ARNA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 106,
+    "kode": "ARNA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 107,
+    "kode": "ARNA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 108,
+    "kode": "ARTA",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 109,
+    "kode": "ARTA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 110,
+    "kode": "ARTA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 111,
+    "kode": "ARTI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 112,
+    "kode": "ASGR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 113,
+    "kode": "ASGR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 114,
+    "kode": "ASII",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 115,
+    "kode": "ASII",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 116,
+    "kode": "ASII",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 117,
+    "kode": "ASLC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 118,
+    "kode": "ASLC",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 119,
+    "kode": "ASPI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 120,
+    "kode": "ASRI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 121,
+    "kode": "ASRI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 122,
+    "kode": "ASRI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 123,
+    "kode": "ASSA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 124,
+    "kode": "ASSA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 125,
+    "kode": "ASSA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 126,
+    "kode": "ATAP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 127,
+    "kode": "ATIC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 128,
+    "kode": "ATIC",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 129,
+    "kode": "ATIC",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 130,
+    "kode": "AUTO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 131,
+    "kode": "AUTO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 132,
+    "kode": "AUTO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 133,
+    "kode": "AVIA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 134,
+    "kode": "AVIA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 135,
+    "kode": "AVIA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 136,
+    "kode": "AYLS",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 137,
+    "kode": "AYLS",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 138,
+    "kode": "BAJA",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 139,
+    "kode": "BAJA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 140,
+    "kode": "BAJA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 141,
+    "kode": "BALI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 142,
+    "kode": "BALI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 143,
+    "kode": "BALI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 144,
+    "kode": "BAPA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 145,
+    "kode": "BAPA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 146,
+    "kode": "BAPA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 147,
+    "kode": "BATA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 148,
+    "kode": "BATA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 149,
+    "kode": "BATA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 150,
+    "kode": "BAUT",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 151,
+    "kode": "BAUT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 152,
+    "kode": "BAUT",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 153,
+    "kode": "BAYU",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 154,
+    "kode": "BAYU",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 155,
+    "kode": "BAYU",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 156,
+    "kode": "BBRM",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 157,
+    "kode": "BBRM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 158,
+    "kode": "BBRM",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 159,
+    "kode": "BCIP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 160,
+    "kode": "BCIP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 161,
+    "kode": "BCIP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 162,
+    "kode": "BELL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 163,
+    "kode": "BELL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 164,
+    "kode": "BELL",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 165,
+    "kode": "BESS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 166,
+    "kode": "BESS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 167,
+    "kode": "BESS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 168,
+    "kode": "BEST",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 169,
+    "kode": "BEST",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 170,
+    "kode": "BEST",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 171,
+    "kode": "BHIT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 172,
+    "kode": "BHIT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 173,
+    "kode": "BHIT",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 174,
+    "kode": "BIKA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 175,
+    "kode": "BIKA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 176,
+    "kode": "BIKE",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 177,
+    "kode": "BIKE",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 178,
+    "kode": "BIKE",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 179,
+    "kode": "BIMA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 180,
+    "kode": "BIMA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 181,
+    "kode": "BIMA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 182,
+    "kode": "BINO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 183,
+    "kode": "BINO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 184,
+    "kode": "BINO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 185,
+    "kode": "BIPP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 186,
+    "kode": "BIPP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 187,
+    "kode": "BIPP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 188,
+    "kode": "BIRD",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 189,
+    "kode": "BIRD",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 190,
+    "kode": "BIRD",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 191,
+    "kode": "BISI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 192,
+    "kode": "BISI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 193,
+    "kode": "BISI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 194,
+    "kode": "BKDP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 195,
+    "kode": "BKDP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 196,
+    "kode": "BKDP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 197,
+    "kode": "BKSL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 198,
+    "kode": "BKSL",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 199,
+    "kode": "BKSL",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 200,
+    "kode": "BLTA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 201,
+    "kode": "BLTA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 202,
+    "kode": "BLTA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 203,
+    "kode": "BLUE",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 204,
+    "kode": "BLUE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 205,
+    "kode": "BLUE",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 206,
+    "kode": "BMBL",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 207,
+    "kode": "BMBL",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 208,
+    "kode": "BMHS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 209,
+    "kode": "BMHS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 210,
+    "kode": "BMHS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 211,
+    "kode": "BMSR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 212,
+    "kode": "BMSR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 213,
+    "kode": "BMSR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 214,
+    "kode": "BNBR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 215,
+    "kode": "BNBR",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 216,
+    "kode": "BOBA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 217,
+    "kode": "BOBA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 218,
+    "kode": "BOGA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 219,
+    "kode": "BOGA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 220,
+    "kode": "BOGA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 221,
+    "kode": "BOLA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 222,
+    "kode": "BOLA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 223,
+    "kode": "BOLA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 224,
+    "kode": "BPTR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 225,
+    "kode": "BPTR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 226,
+    "kode": "BPTR",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 227,
+    "kode": "BRAM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 228,
+    "kode": "BRAM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 229,
+    "kode": "BRAM",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 230,
+    "kode": "BRMS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 231,
+    "kode": "BRNA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 232,
+    "kode": "BRNA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 233,
+    "kode": "BRNA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 234,
+    "kode": "BRPT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 235,
+    "kode": "BRPT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 236,
+    "kode": "BRPT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 237,
+    "kode": "BSBK",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 238,
+    "kode": "BSBK",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 239,
+    "kode": "BSDE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 240,
+    "kode": "BSDE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 241,
+    "kode": "BSDE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 242,
+    "kode": "BSML",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 243,
+    "kode": "BSML",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 244,
+    "kode": "BSML",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 245,
+    "kode": "BSSR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 246,
+    "kode": "BSSR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 247,
+    "kode": "BSSR",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 248,
+    "kode": "BTEK",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 249,
+    "kode": "BTEK",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 250,
+    "kode": "BTEK",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 251,
+    "kode": "BTON",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 252,
+    "kode": "BTON",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 253,
+    "kode": "BTON",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 254,
+    "kode": "BUDI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 255,
+    "kode": "BUDI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 256,
+    "kode": "BUDI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 257,
+    "kode": "BUKK",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 258,
+    "kode": "BUKK",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 259,
+    "kode": "BUKK",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 260,
+    "kode": "BULL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 261,
+    "kode": "BULL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 262,
+    "kode": "BULL",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 263,
+    "kode": "BUMI",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 264,
+    "kode": "BUMI",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 265,
+    "kode": "BUMI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 266,
+    "kode": "BWPT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 267,
+    "kode": "BWPT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 268,
+    "kode": "BWPT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 269,
+    "kode": "BYAN",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 270,
+    "kode": "BYAN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 271,
+    "kode": "BYAN",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 272,
+    "kode": "CAKK",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 273,
+    "kode": "CAKK",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 274,
+    "kode": "CAKK",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 275,
+    "kode": "CAMP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 276,
+    "kode": "CAMP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 277,
+    "kode": "CAMP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 278,
+    "kode": "CANI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 279,
+    "kode": "CANI",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 280,
+    "kode": "CANI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 281,
+    "kode": "CARS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 282,
+    "kode": "CARS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 283,
+    "kode": "CARS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 284,
+    "kode": "CASH",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 285,
+    "kode": "CASH",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 286,
+    "kode": "CASH",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 287,
+    "kode": "CASS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 288,
+    "kode": "CASS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 289,
+    "kode": "CASS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 290,
+    "kode": "CEKA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 291,
+    "kode": "CEKA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 292,
+    "kode": "CEKA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 293,
+    "kode": "CENT",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 294,
+    "kode": "CENT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 295,
+    "kode": "CENT",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 296,
+    "kode": "CHEM",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 297,
+    "kode": "CHEM",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 298,
+    "kode": "CINT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 299,
+    "kode": "CINT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 300,
+    "kode": "CINT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 301,
+    "kode": "CITA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 302,
+    "kode": "CITA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 303,
+    "kode": "CITY",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 304,
+    "kode": "CITY",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 305,
+    "kode": "CITY",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 306,
+    "kode": "CLAY",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 307,
+    "kode": "CLAY",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 308,
+    "kode": "CLAY",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 309,
+    "kode": "CLEO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 310,
+    "kode": "CLEO",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 311,
+    "kode": "CLEO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 312,
+    "kode": "CLPI",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 313,
+    "kode": "CLPI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 314,
+    "kode": "CLPI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 315,
+    "kode": "CMNP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 316,
+    "kode": "CMNP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 317,
+    "kode": "CMNP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 318,
+    "kode": "CMNT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 319,
+    "kode": "CMNT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 320,
+    "kode": "CMNT",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 321,
+    "kode": "CMPP",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 322,
+    "kode": "CMPP",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 323,
+    "kode": "CMPP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 324,
+    "kode": "CNKO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 325,
+    "kode": "CNKO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 326,
+    "kode": "CNTX",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 327,
+    "kode": "CNTX",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 328,
+    "kode": "CNTX",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 329,
+    "kode": "COAL",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 330,
+    "kode": "COAL",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 331,
+    "kode": "COCO",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 332,
+    "kode": "COCO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 333,
+    "kode": "COCO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 334,
+    "kode": "CPIN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 335,
+    "kode": "CPIN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 336,
+    "kode": "CPIN",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 337,
+    "kode": "CPRO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 338,
+    "kode": "CPRO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 339,
+    "kode": "CPRO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 340,
+    "kode": "CSAP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 341,
+    "kode": "CSAP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 342,
+    "kode": "CSAP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 343,
+    "kode": "CSIS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 344,
+    "kode": "CSIS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 345,
+    "kode": "CSIS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 346,
+    "kode": "CSRA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 347,
+    "kode": "CSRA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 348,
+    "kode": "CSRA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 349,
+    "kode": "CTBN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 350,
+    "kode": "CTBN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 351,
+    "kode": "CTBN",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 352,
+    "kode": "CTRA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 353,
+    "kode": "CTRA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 354,
+    "kode": "CTRA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 355,
+    "kode": "CTTH",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 356,
+    "kode": "CTTH",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 357,
+    "kode": "CTTH",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 358,
+    "kode": "DADA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 359,
+    "kode": "DADA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 360,
+    "kode": "DADA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 361,
+    "kode": "DART",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 362,
+    "kode": "DART",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 363,
+    "kode": "DART",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 364,
+    "kode": "DCII",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 365,
+    "kode": "DCII",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 366,
+    "kode": "DCII",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 367,
+    "kode": "DEPO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 368,
+    "kode": "DEPO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 369,
+    "kode": "DEPO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 370,
+    "kode": "DEWA",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 371,
+    "kode": "DEWA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 372,
+    "kode": "DEWA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 373,
+    "kode": "DFAM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 374,
+    "kode": "DFAM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 375,
+    "kode": "DFAM",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 376,
+    "kode": "DGIK",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 377,
+    "kode": "DGIK",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 378,
+    "kode": "DGIK",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 379,
+    "kode": "DGNS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 380,
+    "kode": "DGNS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 381,
+    "kode": "DGNS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 382,
+    "kode": "DIGI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 383,
+    "kode": "DIGI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 384,
+    "kode": "DIGI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 385,
+    "kode": "DILD",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 386,
+    "kode": "DILD",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 387,
+    "kode": "DILD",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 388,
+    "kode": "DIVA",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 389,
+    "kode": "DKFT",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 390,
+    "kode": "DKFT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 391,
+    "kode": "DKFT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 392,
+    "kode": "DLTA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 393,
+    "kode": "DLTA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 394,
+    "kode": "DLTA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 395,
+    "kode": "DMAS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 396,
+    "kode": "DMAS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 397,
+    "kode": "DMMX",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 398,
+    "kode": "DMMX",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 399,
+    "kode": "DMMX",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 400,
+    "kode": "DMND",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 401,
+    "kode": "DMND",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 402,
+    "kode": "DMND",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 403,
+    "kode": "DOID",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 404,
+    "kode": "DOID",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 405,
+    "kode": "DOID",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 406,
+    "kode": "DPNS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 407,
+    "kode": "DPNS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 408,
+    "kode": "DPUM",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 409,
+    "kode": "DPUM",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 410,
+    "kode": "DPUM",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 411,
+    "kode": "DRMA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 412,
+    "kode": "DRMA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 413,
+    "kode": "DRMA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 414,
+    "kode": "DSFI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 415,
+    "kode": "DSFI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 416,
+    "kode": "DSFI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 417,
+    "kode": "DSNG",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 418,
+    "kode": "DSNG",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 419,
+    "kode": "DSNG",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 420,
+    "kode": "DSSA",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 421,
+    "kode": "DSSA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 422,
+    "kode": "DSSA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 423,
+    "kode": "DUTI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 424,
+    "kode": "DUTI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 425,
+    "kode": "DUTI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 426,
+    "kode": "DVLA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 427,
+    "kode": "DVLA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 428,
+    "kode": "DVLA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 429,
+    "kode": "DWGL",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 430,
+    "kode": "DWGL",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 431,
+    "kode": "EAST",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 432,
+    "kode": "EAST",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 433,
+    "kode": "EAST",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 434,
+    "kode": "ECII",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 435,
+    "kode": "ECII",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 436,
+    "kode": "ECII",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 437,
+    "kode": "EDGE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 438,
+    "kode": "EDGE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 439,
+    "kode": "EDGE",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 440,
+    "kode": "EKAD",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 441,
+    "kode": "EKAD",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 442,
+    "kode": "EKAD",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 443,
+    "kode": "ELSA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 444,
+    "kode": "ELSA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 445,
+    "kode": "ELSA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 446,
+    "kode": "ELTY",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 447,
+    "kode": "ELTY",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 448,
+    "kode": "ELTY",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 449,
+    "kode": "EMDE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 450,
+    "kode": "EMDE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 451,
+    "kode": "EMDE",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 452,
+    "kode": "EMTK",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 453,
+    "kode": "EMTK",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 454,
+    "kode": "EMTK",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 455,
+    "kode": "ENAK",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 456,
+    "kode": "ENAK",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 457,
+    "kode": "ENRG",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 458,
+    "kode": "ENRG",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 459,
+    "kode": "ENRG",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 460,
+    "kode": "ENVY",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 461,
+    "kode": "ENVY",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 462,
+    "kode": "ENZO",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 463,
+    "kode": "ENZO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 464,
+    "kode": "ENZO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 465,
+    "kode": "EPAC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 466,
+    "kode": "EPAC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 467,
+    "kode": "EPAC",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 468,
+    "kode": "EPMT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 469,
+    "kode": "EPMT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 470,
+    "kode": "ERAA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 471,
+    "kode": "ERAA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 472,
+    "kode": "ERAA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 473,
+    "kode": "ERTX",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 474,
+    "kode": "ERTX",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 475,
+    "kode": "ERTX",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 476,
+    "kode": "ESIP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 477,
+    "kode": "ESIP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 478,
+    "kode": "ESIP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 479,
+    "kode": "ESSA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 480,
+    "kode": "ESSA",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 481,
+    "kode": "ESSA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 482,
+    "kode": "ESTA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 483,
+    "kode": "ESTA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 484,
+    "kode": "ESTA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 485,
+    "kode": "ESTI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 486,
+    "kode": "ESTI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 487,
+    "kode": "ESTI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 488,
+    "kode": "FAPA",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 489,
+    "kode": "FAPA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 490,
+    "kode": "FAPA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 491,
+    "kode": "FAST",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 492,
+    "kode": "FASW",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 493,
+    "kode": "FASW",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 494,
+    "kode": "FASW",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 495,
+    "kode": "FILM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 496,
+    "kode": "FILM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 497,
+    "kode": "FILM",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 498,
+    "kode": "FIMP",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 499,
+    "kode": "FIMP",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 500,
+    "kode": "FIMP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 501,
+    "kode": "FIRE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 502,
+    "kode": "FIRE",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 503,
+    "kode": "FITT",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 504,
+    "kode": "FITT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 505,
+    "kode": "FITT",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 506,
+    "kode": "FLMC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 507,
+    "kode": "FLMC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 508,
+    "kode": "FLMC",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 509,
+    "kode": "FMII",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 510,
+    "kode": "FMII",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 511,
+    "kode": "FMII",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 512,
+    "kode": "FOOD",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 513,
+    "kode": "FOOD",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 514,
+    "kode": "FORU",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 515,
+    "kode": "FORU",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 516,
+    "kode": "FORU",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 517,
+    "kode": "FPNI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 518,
+    "kode": "FPNI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 519,
+    "kode": "FPNI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 520,
+    "kode": "FWCT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 521,
+    "kode": "GDST",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 522,
+    "kode": "GDST",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 523,
+    "kode": "GDST",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 524,
+    "kode": "GDYR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 525,
+    "kode": "GDYR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 526,
+    "kode": "GDYR",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 527,
+    "kode": "GEMS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 528,
+    "kode": "GEMS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 529,
+    "kode": "GEMS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 530,
+    "kode": "GGRM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 531,
+    "kode": "GGRM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 532,
+    "kode": "GGRM",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 533,
+    "kode": "GGRP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 534,
+    "kode": "GGRP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 535,
+    "kode": "GGRP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 536,
+    "kode": "GHON",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 537,
+    "kode": "GHON",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 538,
+    "kode": "GHON",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 539,
+    "kode": "GIAA",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 540,
+    "kode": "GIAA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 541,
+    "kode": "GIAA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 542,
+    "kode": "GJTL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 543,
+    "kode": "GJTL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 544,
+    "kode": "GJTL",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 545,
+    "kode": "GLOB",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 546,
+    "kode": "GLOB",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 547,
+    "kode": "GLOB",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 548,
+    "kode": "GLVA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 549,
+    "kode": "GLVA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 550,
+    "kode": "GLVA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 551,
+    "kode": "GMTD",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 552,
+    "kode": "GMTD",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 553,
+    "kode": "GMTD",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 554,
+    "kode": "GOLD",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 555,
+    "kode": "GOLD",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 556,
+    "kode": "GOLD",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 557,
+    "kode": "GOOD",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 558,
+    "kode": "GOOD",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 559,
+    "kode": "GOOD",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 560,
+    "kode": "GPRA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 561,
+    "kode": "GPRA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 562,
+    "kode": "GPRA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 563,
+    "kode": "GPSO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 564,
+    "kode": "GPSO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 565,
+    "kode": "GPSO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 566,
+    "kode": "GTBO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 567,
+    "kode": "GTBO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 568,
+    "kode": "GTSI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 569,
+    "kode": "GTSI",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 570,
+    "kode": "GTSI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 571,
+    "kode": "GZCO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 572,
+    "kode": "GZCO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 573,
+    "kode": "GZCO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 574,
+    "kode": "HADE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 575,
+    "kode": "HADE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 576,
+    "kode": "HADE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 577,
+    "kode": "HAIS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 578,
+    "kode": "HAIS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 579,
+    "kode": "HAIS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 580,
+    "kode": "HDIT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 581,
+    "kode": "HDIT",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 582,
+    "kode": "HDIT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 583,
+    "kode": "HEAL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 584,
+    "kode": "HEAL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 585,
+    "kode": "HEAL",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 586,
+    "kode": "HELI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 587,
+    "kode": "HELI",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 588,
+    "kode": "HELI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 589,
+    "kode": "HERO",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 590,
+    "kode": "HERO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 591,
+    "kode": "HEXA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 592,
+    "kode": "HEXA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 593,
+    "kode": "HEXA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 594,
+    "kode": "HITS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 595,
+    "kode": "HITS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 596,
+    "kode": "HITS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 597,
+    "kode": "HMSP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 598,
+    "kode": "HMSP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 599,
+    "kode": "HMSP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 600,
+    "kode": "HOKI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 601,
+    "kode": "HOKI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 602,
+    "kode": "HOKI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 603,
+    "kode": "HOPE",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 604,
+    "kode": "HOPE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 605,
+    "kode": "HOPE",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 606,
+    "kode": "HRME",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 607,
+    "kode": "HRME",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 608,
+    "kode": "HRME",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 609,
+    "kode": "HRTA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 610,
+    "kode": "HRTA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 611,
+    "kode": "HRTA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 612,
+    "kode": "HRUM",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 613,
+    "kode": "HRUM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 614,
+    "kode": "HRUM",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 615,
+    "kode": "IATA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 616,
+    "kode": "IATA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 617,
+    "kode": "IATA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 618,
+    "kode": "IBST",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 619,
+    "kode": "IBST",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 620,
+    "kode": "IBST",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 621,
+    "kode": "ICBP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 622,
+    "kode": "ICBP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 623,
+    "kode": "ICBP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 624,
+    "kode": "IDEA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 625,
+    "kode": "IDEA",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 626,
+    "kode": "IDEA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 627,
+    "kode": "IDPR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 628,
+    "kode": "IDPR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 629,
+    "kode": "IDPR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 630,
+    "kode": "IFII",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 631,
+    "kode": "IFII",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 632,
+    "kode": "IFII",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 633,
+    "kode": "IFSH",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 634,
+    "kode": "IFSH",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 635,
+    "kode": "IFSH",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 636,
+    "kode": "IGAR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 637,
+    "kode": "IGAR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 638,
+    "kode": "IGAR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 639,
+    "kode": "IIKP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 640,
+    "kode": "IIKP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 641,
+    "kode": "IIKP",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 642,
+    "kode": "IKAI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 643,
+    "kode": "IKAI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 644,
+    "kode": "IKAN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 645,
+    "kode": "IKAN",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 646,
+    "kode": "IKAN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 647,
+    "kode": "IKBI",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 648,
+    "kode": "IKBI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 649,
+    "kode": "IKBI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 650,
+    "kode": "IMAS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 651,
+    "kode": "IMAS",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 652,
+    "kode": "IMAS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 653,
+    "kode": "IMJS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 654,
+    "kode": "IMJS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 655,
+    "kode": "IMJS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 656,
+    "kode": "IMPC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 657,
+    "kode": "IMPC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 658,
+    "kode": "IMPC",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 659,
+    "kode": "INAF",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 660,
+    "kode": "INAF",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 661,
+    "kode": "INAF",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 662,
+    "kode": "INCI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 663,
+    "kode": "INCI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 664,
+    "kode": "INCI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 665,
+    "kode": "INCO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 666,
+    "kode": "INCO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 667,
+    "kode": "INCO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 668,
+    "kode": "INDF",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 669,
+    "kode": "INDF",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 670,
+    "kode": "INDF",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 671,
+    "kode": "INDO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 672,
+    "kode": "INDR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 673,
+    "kode": "INDR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 674,
+    "kode": "INDR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 675,
+    "kode": "INDS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 676,
+    "kode": "INDS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 677,
+    "kode": "INDS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 678,
+    "kode": "INDX",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 679,
+    "kode": "INDX",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 680,
+    "kode": "INDY",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 681,
+    "kode": "INDY",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 682,
+    "kode": "INDY",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 683,
+    "kode": "INOV",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 684,
+    "kode": "INOV",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 685,
+    "kode": "INOV",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 686,
+    "kode": "INPP",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 687,
+    "kode": "INPP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 688,
+    "kode": "INPP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 689,
+    "kode": "INPS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 690,
+    "kode": "INPS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 691,
+    "kode": "INPS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 692,
+    "kode": "INRU",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 693,
+    "kode": "INRU",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 694,
+    "kode": "INRU",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 695,
+    "kode": "INTA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 696,
+    "kode": "INTA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 697,
+    "kode": "INTA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 698,
+    "kode": "INTD",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 699,
+    "kode": "INTD",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 700,
+    "kode": "INTD",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 701,
+    "kode": "INTP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 702,
+    "kode": "INTP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 703,
+    "kode": "INTP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 704,
+    "kode": "IPAC",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 705,
+    "kode": "IPAC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 706,
+    "kode": "IPAC",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 707,
+    "kode": "IPCC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 708,
+    "kode": "IPCC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 709,
+    "kode": "IPCC",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 710,
+    "kode": "IPCM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 711,
+    "kode": "IPCM",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 712,
+    "kode": "IPCM",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 713,
+    "kode": "IPOL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 714,
+    "kode": "IPOL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 715,
+    "kode": "IPOL",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 716,
+    "kode": "IPTV",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 717,
+    "kode": "IPTV",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 718,
+    "kode": "IPTV",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 719,
+    "kode": "IRRA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 720,
+    "kode": "IRRA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 721,
+    "kode": "ISAP",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 722,
+    "kode": "ISAP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 723,
+    "kode": "ISSP",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 724,
+    "kode": "ISSP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 725,
+    "kode": "ISSP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 726,
+    "kode": "ITIC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 727,
+    "kode": "ITIC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 728,
+    "kode": "ITIC",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 729,
+    "kode": "ITMG",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 730,
+    "kode": "ITMG",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 731,
+    "kode": "ITMG",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 732,
+    "kode": "JAST",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 733,
+    "kode": "JAST",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 734,
+    "kode": "JAWA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 735,
+    "kode": "JAWA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 736,
+    "kode": "JAWA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 737,
+    "kode": "JAYA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 738,
+    "kode": "JAYA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 739,
+    "kode": "JAYA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 740,
+    "kode": "JECC",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 741,
+    "kode": "JECC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 742,
+    "kode": "JECC",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 743,
+    "kode": "JGLE",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 744,
+    "kode": "JGLE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 745,
+    "kode": "JGLE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 746,
+    "kode": "JIHD",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 747,
+    "kode": "JIHD",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 748,
+    "kode": "JIHD",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 749,
+    "kode": "JKON",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 750,
+    "kode": "JKON",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 751,
+    "kode": "JKON",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 752,
+    "kode": "JPFA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 753,
+    "kode": "JPFA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 754,
+    "kode": "JPFA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 755,
+    "kode": "JRPT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 756,
+    "kode": "JRPT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 757,
+    "kode": "JRPT",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 758,
+    "kode": "JSMR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 759,
+    "kode": "JSPT",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 760,
+    "kode": "JSPT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 761,
+    "kode": "JSPT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 762,
+    "kode": "JTPE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 763,
+    "kode": "JTPE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 764,
+    "kode": "JTPE",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 765,
+    "kode": "KAEF",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 766,
+    "kode": "KAEF",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 767,
+    "kode": "KAEF",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 768,
+    "kode": "KARW",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 769,
+    "kode": "KARW",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 770,
+    "kode": "KARW",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 771,
+    "kode": "KBAG",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 772,
+    "kode": "KBAG",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 773,
+    "kode": "KBAG",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 774,
+    "kode": "KBLI",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 775,
+    "kode": "KBLI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 776,
+    "kode": "KBLI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 777,
+    "kode": "KBLM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 778,
+    "kode": "KBLM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 779,
+    "kode": "KBLV",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 780,
+    "kode": "KBLV",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 781,
+    "kode": "KBLV",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 782,
+    "kode": "KDSI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 783,
+    "kode": "KDSI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 784,
+    "kode": "KDSI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 785,
+    "kode": "KDTN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 786,
+    "kode": "KDTN",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 787,
+    "kode": "KEEN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 788,
+    "kode": "KEEN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 789,
+    "kode": "KEEN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 790,
+    "kode": "KEJU",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 791,
+    "kode": "KEJU",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 792,
+    "kode": "KEJU",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 793,
+    "kode": "KIAS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 794,
+    "kode": "KIAS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 795,
+    "kode": "KIAS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 796,
+    "kode": "KICI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 797,
+    "kode": "KICI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 798,
+    "kode": "KICI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 799,
+    "kode": "KIJA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 800,
+    "kode": "KIJA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 801,
+    "kode": "KIJA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 802,
+    "kode": "KINO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 803,
+    "kode": "KINO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 804,
+    "kode": "KINO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 805,
+    "kode": "KIOS",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 806,
+    "kode": "KIOS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 807,
+    "kode": "KIOS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 808,
+    "kode": "KJEN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 809,
+    "kode": "KJEN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 810,
+    "kode": "KJEN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 811,
+    "kode": "KKES",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 812,
+    "kode": "KKES",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 813,
+    "kode": "KKGI",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 814,
+    "kode": "KKGI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 815,
+    "kode": "KKGI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 816,
+    "kode": "KLBF",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 817,
+    "kode": "KLBF",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 818,
+    "kode": "KLBF",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 819,
+    "kode": "KLIN",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 820,
+    "kode": "KLIN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 821,
+    "kode": "KMDS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 822,
+    "kode": "KMDS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 823,
+    "kode": "KMDS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 824,
+    "kode": "KMTR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 825,
+    "kode": "KMTR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 826,
+    "kode": "KMTR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 827,
+    "kode": "KOBX",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 828,
+    "kode": "KOBX",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 829,
+    "kode": "KOBX",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 830,
+    "kode": "KOIN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 831,
+    "kode": "KOIN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 832,
+    "kode": "KOIN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 833,
+    "kode": "KONI",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 834,
+    "kode": "KONI",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 835,
+    "kode": "KONI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 836,
+    "kode": "KOPI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 837,
+    "kode": "KOPI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 838,
+    "kode": "KOPI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 839,
+    "kode": "KOTA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 840,
+    "kode": "KOTA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 841,
+    "kode": "KPIG",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 842,
+    "kode": "KPIG",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 843,
+    "kode": "KPIG",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 844,
+    "kode": "KRAS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 845,
+    "kode": "KRAS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 846,
+    "kode": "KRAS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 847,
+    "kode": "KREN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 848,
+    "kode": "KREN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 849,
+    "kode": "KREN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 850,
+    "kode": "KRYA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 851,
+    "kode": "KRYA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 852,
+    "kode": "KUAS",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 853,
+    "kode": "KUAS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 854,
+    "kode": "KUAS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 855,
+    "kode": "LABA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 856,
+    "kode": "LABA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 857,
+    "kode": "LABA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 858,
+    "kode": "LAPD",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 859,
+    "kode": "LCKM",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 860,
+    "kode": "LCKM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 861,
+    "kode": "LCKM",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 862,
+    "kode": "LEAD",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 863,
+    "kode": "LEAD",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 864,
+    "kode": "LEAD",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 865,
+    "kode": "LFLO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 866,
+    "kode": "LFLO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 867,
+    "kode": "LINK",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 868,
+    "kode": "LION",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 869,
+    "kode": "LION",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 870,
+    "kode": "LION",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 871,
+    "kode": "LMPI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 872,
+    "kode": "LMPI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 873,
+    "kode": "LMPI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 874,
+    "kode": "LMSH",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 875,
+    "kode": "LMSH",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 876,
+    "kode": "LMSH",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 877,
+    "kode": "LPCK",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 878,
+    "kode": "LPIN",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 879,
+    "kode": "LPIN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 880,
+    "kode": "LPIN",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 881,
+    "kode": "LPKR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 882,
+    "kode": "LPKR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 883,
+    "kode": "LPKR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 884,
+    "kode": "LPLI",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 885,
+    "kode": "LPLI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 886,
+    "kode": "LPPF",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 887,
+    "kode": "LPPF",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 888,
+    "kode": "LPPF",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 889,
+    "kode": "LRNA",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 890,
+    "kode": "LRNA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 891,
+    "kode": "LRNA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 892,
+    "kode": "LSIP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 893,
+    "kode": "LSIP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 894,
+    "kode": "LSIP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 895,
+    "kode": "LTLS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 896,
+    "kode": "LTLS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 897,
+    "kode": "LTLS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 898,
+    "kode": "LUCK",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 899,
+    "kode": "LUCY",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 900,
+    "kode": "LUCY",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 901,
+    "kode": "LUCY",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 902,
+    "kode": "MAIN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 903,
+    "kode": "MAIN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 904,
+    "kode": "MAIN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 905,
+    "kode": "MAPA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 906,
+    "kode": "MAPA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 907,
+    "kode": "MAPA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 908,
+    "kode": "MAPB",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 909,
+    "kode": "MAPB",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 910,
+    "kode": "MAPB",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 911,
+    "kode": "MAPI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 912,
+    "kode": "MAPI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 913,
+    "kode": "MAPI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 914,
+    "kode": "MARK",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 915,
+    "kode": "MARK",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 916,
+    "kode": "MARK",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 917,
+    "kode": "MBAP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 918,
+    "kode": "MBAP",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 919,
+    "kode": "MBAP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 920,
+    "kode": "MBSS",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 921,
+    "kode": "MBSS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 922,
+    "kode": "MBSS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 923,
+    "kode": "MBTO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 924,
+    "kode": "MBTO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 925,
+    "kode": "MBTO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 926,
+    "kode": "MCAS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 927,
+    "kode": "MCAS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 928,
+    "kode": "MCAS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 929,
+    "kode": "MCOL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 930,
+    "kode": "MCOL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 931,
+    "kode": "MCOL",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 932,
+    "kode": "MDIA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 933,
+    "kode": "MDIA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 934,
+    "kode": "MDIA",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 935,
+    "kode": "MDKA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 936,
+    "kode": "MDKA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 937,
+    "kode": "MDKA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 938,
+    "kode": "MDKI",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 939,
+    "kode": "MDKI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 940,
+    "kode": "MDKI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 941,
+    "kode": "MDLN",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 942,
+    "kode": "MDLN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 943,
+    "kode": "MDLN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 944,
+    "kode": "MDRN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 945,
+    "kode": "MDRN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 946,
+    "kode": "MDRN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 947,
+    "kode": "MEDC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 948,
+    "kode": "MEDC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 949,
+    "kode": "MEDC",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 950,
+    "kode": "MERK",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 951,
+    "kode": "MERK",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 952,
+    "kode": "MERK",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 953,
+    "kode": "META",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 954,
+    "kode": "META",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 955,
+    "kode": "META",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 956,
+    "kode": "MFMI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 957,
+    "kode": "MFMI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 958,
+    "kode": "MFMI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 959,
+    "kode": "MGLV",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 960,
+    "kode": "MGLV",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 961,
+    "kode": "MGLV",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 962,
+    "kode": "MGRO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 963,
+    "kode": "MGRO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 964,
+    "kode": "MGRO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 965,
+    "kode": "MICE",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 966,
+    "kode": "MICE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 967,
+    "kode": "MICE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 968,
+    "kode": "MIDI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 969,
+    "kode": "MIDI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 970,
+    "kode": "MIDI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 971,
+    "kode": "MIKA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 972,
+    "kode": "MIKA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 973,
+    "kode": "MIKA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 974,
+    "kode": "MINA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 975,
+    "kode": "MINA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 976,
+    "kode": "MINA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 977,
+    "kode": "MIRA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 978,
+    "kode": "MIRA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 979,
+    "kode": "MIRA",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 980,
+    "kode": "MITI",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 981,
+    "kode": "MITI",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 982,
+    "kode": "MITI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 983,
+    "kode": "MKNT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 984,
+    "kode": "MLBI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 985,
+    "kode": "MLBI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 986,
+    "kode": "MLBI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 987,
+    "kode": "MLIA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 988,
+    "kode": "MLIA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 989,
+    "kode": "MLPL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 990,
+    "kode": "MLPL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 991,
+    "kode": "MLPL",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 992,
+    "kode": "MLPT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 993,
+    "kode": "MLPT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 994,
+    "kode": "MLPT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 995,
+    "kode": "MOLI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 996,
+    "kode": "MOLI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 997,
+    "kode": "MOLI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 998,
+    "kode": "MPMX",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 999,
+    "kode": "MPMX",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1000,
+    "kode": "MPMX",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1001,
+    "kode": "MPOW",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1002,
+    "kode": "MPOW",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1003,
+    "kode": "MPOW",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1004,
+    "kode": "MPPA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1005,
+    "kode": "MPPA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1006,
+    "kode": "MPPA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1007,
+    "kode": "MRAT",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1008,
+    "kode": "MRAT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1009,
+    "kode": "MRAT",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1010,
+    "kode": "MSKY",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1011,
+    "kode": "MSKY",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1012,
+    "kode": "MSKY",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1013,
+    "kode": "MTDL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1014,
+    "kode": "MTDL",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1015,
+    "kode": "MTDL",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1016,
+    "kode": "MTEL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1017,
+    "kode": "MTEL",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1018,
+    "kode": "MTEL",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1019,
+    "kode": "MTLA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1020,
+    "kode": "MTLA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1021,
+    "kode": "MTLA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1022,
+    "kode": "MTSM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1023,
+    "kode": "MTSM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1024,
+    "kode": "MTSM",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1025,
+    "kode": "MYOH",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1026,
+    "kode": "MYOH",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1027,
+    "kode": "MYOH",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1028,
+    "kode": "MYOR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1029,
+    "kode": "MYOR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1030,
+    "kode": "MYOR",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1031,
+    "kode": "MYTX",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1032,
+    "kode": "MYTX",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1033,
+    "kode": "MYTX",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1034,
+    "kode": "NASA",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1035,
+    "kode": "NASA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1036,
+    "kode": "NCKL",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1037,
+    "kode": "NELY",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1038,
+    "kode": "NELY",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1039,
+    "kode": "NELY",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1040,
+    "kode": "NETV",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1041,
+    "kode": "NETV",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1042,
+    "kode": "NFCX",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1043,
+    "kode": "NFCX",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1044,
+    "kode": "NFCX",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1045,
+    "kode": "NIKL",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1046,
+    "kode": "NIKL",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1047,
+    "kode": "NIKL",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1048,
+    "kode": "NPGF",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1049,
+    "kode": "NPGF",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1050,
+    "kode": "NPGF",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1051,
+    "kode": "NRCA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1052,
+    "kode": "NRCA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1053,
+    "kode": "NRCA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1054,
+    "kode": "NZIA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1055,
+    "kode": "NZIA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1056,
+    "kode": "NZIA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1057,
+    "kode": "OASA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1058,
+    "kode": "OBMD",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1059,
+    "kode": "OBMD",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1060,
+    "kode": "OBMD",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1061,
+    "kode": "OILS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1062,
+    "kode": "OILS",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1063,
+    "kode": "OILS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1064,
+    "kode": "OKAS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1065,
+    "kode": "OKAS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1066,
+    "kode": "OKAS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1067,
+    "kode": "OLIV",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1068,
+    "kode": "OLIV",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1069,
+    "kode": "OLIV",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1070,
+    "kode": "OMRE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1071,
+    "kode": "OMRE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1072,
+    "kode": "OMRE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1073,
+    "kode": "OPMS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1074,
+    "kode": "PAMG",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1075,
+    "kode": "PAMG",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1076,
+    "kode": "PAMG",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1077,
+    "kode": "PANI",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1078,
+    "kode": "PANI",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1079,
+    "kode": "PANI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1080,
+    "kode": "PANR",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1081,
+    "kode": "PANR",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1082,
+    "kode": "PANR",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1083,
+    "kode": "PBID",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1084,
+    "kode": "PBID",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1085,
+    "kode": "PBID",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1086,
+    "kode": "PBRX",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1087,
+    "kode": "PBRX",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1088,
+    "kode": "PBSA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1089,
+    "kode": "PBSA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1090,
+    "kode": "PBSA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1091,
+    "kode": "PCAR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1092,
+    "kode": "PCAR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1093,
+    "kode": "PCAR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1094,
+    "kode": "PDES",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1095,
+    "kode": "PDES",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1096,
+    "kode": "PDES",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1097,
+    "kode": "PDPP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1098,
+    "kode": "PDPP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1099,
+    "kode": "PEHA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1100,
+    "kode": "PEHA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1101,
+    "kode": "PEHA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1102,
+    "kode": "PGAS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1103,
+    "kode": "PGAS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1104,
+    "kode": "PGAS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1105,
+    "kode": "PGJO",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1106,
+    "kode": "PGJO",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1107,
+    "kode": "PGJO",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1108,
+    "kode": "PGLI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1109,
+    "kode": "PGLI",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1110,
+    "kode": "PGLI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1111,
+    "kode": "PGUN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1112,
+    "kode": "PGUN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1113,
+    "kode": "PGUN",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1114,
+    "kode": "PICO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1115,
+    "kode": "PICO",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1116,
+    "kode": "PICO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1117,
+    "kode": "PJAA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1118,
+    "kode": "PJAA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1119,
+    "kode": "PJAA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1120,
+    "kode": "PKPK",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1121,
+    "kode": "PKPK",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1122,
+    "kode": "PKPK",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1123,
+    "kode": "PLAN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1124,
+    "kode": "PLAN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1125,
+    "kode": "PLIN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1126,
+    "kode": "PLIN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1127,
+    "kode": "PLIN",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1128,
+    "kode": "PMJS",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1129,
+    "kode": "PMJS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1130,
+    "kode": "PMJS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1131,
+    "kode": "PMMP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1132,
+    "kode": "PMMP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1133,
+    "kode": "PMMP",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1134,
+    "kode": "PNGO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1135,
+    "kode": "PNGO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1136,
+    "kode": "PNGO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1137,
+    "kode": "POLI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1138,
+    "kode": "POLI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1139,
+    "kode": "POLI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1140,
+    "kode": "POLL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1141,
+    "kode": "POLL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1142,
+    "kode": "POLL",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1143,
+    "kode": "POLU",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1144,
+    "kode": "POLU",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1145,
+    "kode": "POLU",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1146,
+    "kode": "POLY",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1147,
+    "kode": "POLY",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1148,
+    "kode": "POLY",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1149,
+    "kode": "PORT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1150,
+    "kode": "PORT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1151,
+    "kode": "PORT",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1152,
+    "kode": "POSA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1153,
+    "kode": "POSA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1154,
+    "kode": "POWR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1155,
+    "kode": "POWR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1156,
+    "kode": "POWR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1157,
+    "kode": "PPGL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1158,
+    "kode": "PPGL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1159,
+    "kode": "PPGL",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1160,
+    "kode": "PPRE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1161,
+    "kode": "PPRE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1162,
+    "kode": "PPRE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1163,
+    "kode": "PPRO",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1164,
+    "kode": "PPRO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1165,
+    "kode": "PPRO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1166,
+    "kode": "PRDA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1167,
+    "kode": "PRDA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1168,
+    "kode": "PRDA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1169,
+    "kode": "PSAB",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1170,
+    "kode": "PSDN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1171,
+    "kode": "PSDN",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1172,
+    "kode": "PSDN",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1173,
+    "kode": "PSGO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1174,
+    "kode": "PSGO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1175,
+    "kode": "PSGO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1176,
+    "kode": "PSKT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1177,
+    "kode": "PSKT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1178,
+    "kode": "PSKT",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1179,
+    "kode": "PSSI",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1180,
+    "kode": "PSSI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1181,
+    "kode": "PSSI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1182,
+    "kode": "PTBA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1183,
+    "kode": "PTBA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1184,
+    "kode": "PTBA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1185,
+    "kode": "PTDU",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1186,
+    "kode": "PTDU",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1187,
+    "kode": "PTDU",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1188,
+    "kode": "PTIS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1189,
+    "kode": "PTIS",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1190,
+    "kode": "PTIS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1191,
+    "kode": "PTPP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1192,
+    "kode": "PTPP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1193,
+    "kode": "PTPP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1194,
+    "kode": "PTPW",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1195,
+    "kode": "PTPW",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1196,
+    "kode": "PTPW",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1197,
+    "kode": "PTRO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1198,
+    "kode": "PTRO",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1199,
+    "kode": "PTRO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1200,
+    "kode": "PTSN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1201,
+    "kode": "PTSN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1202,
+    "kode": "PTSN",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1203,
+    "kode": "PTSP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1204,
+    "kode": "PTSP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1205,
+    "kode": "PTSP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1206,
+    "kode": "PUDP",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1207,
+    "kode": "PUDP",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1208,
+    "kode": "PUDP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1209,
+    "kode": "PURA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1210,
+    "kode": "PURA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1211,
+    "kode": "PURA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1212,
+    "kode": "PURI",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1213,
+    "kode": "PURI",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1214,
+    "kode": "PURI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1215,
+    "kode": "PWON",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1216,
+    "kode": "PWON",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1217,
+    "kode": "PWON",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1218,
+    "kode": "PYFA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1219,
+    "kode": "PYFA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1220,
+    "kode": "PYFA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1221,
+    "kode": "PZZA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1222,
+    "kode": "PZZA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1223,
+    "kode": "PZZA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1224,
+    "kode": "RAJA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1225,
+    "kode": "RAJA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1226,
+    "kode": "RAJA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1227,
+    "kode": "RALS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1228,
+    "kode": "RALS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1229,
+    "kode": "RALS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1230,
+    "kode": "RANC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1231,
+    "kode": "RANC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1232,
+    "kode": "RANC",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1233,
+    "kode": "RBMS",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1234,
+    "kode": "RBMS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1235,
+    "kode": "RBMS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1236,
+    "kode": "RDTX",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1237,
+    "kode": "RDTX",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1238,
+    "kode": "RDTX",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1239,
+    "kode": "REAL",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1240,
+    "kode": "REAL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1241,
+    "kode": "REAL",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1242,
+    "kode": "RICY",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1243,
+    "kode": "RICY",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1244,
+    "kode": "RICY",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1245,
+    "kode": "RIGS",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1246,
+    "kode": "RIGS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1247,
+    "kode": "RIGS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1248,
+    "kode": "RISE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1249,
+    "kode": "RISE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1250,
+    "kode": "RISE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1251,
+    "kode": "RMKE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1252,
+    "kode": "RMKE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1253,
+    "kode": "RMKE",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1254,
+    "kode": "RONY",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1255,
+    "kode": "RONY",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1256,
+    "kode": "RONY",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1257,
+    "kode": "RSGK",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1258,
+    "kode": "RSGK",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1259,
+    "kode": "RSGK",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1260,
+    "kode": "RUNS",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1261,
+    "kode": "RUNS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1262,
+    "kode": "RUNS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1263,
+    "kode": "SAFE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1264,
+    "kode": "SAFE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1265,
+    "kode": "SAFE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1266,
+    "kode": "SAME",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1267,
+    "kode": "SAME",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1268,
+    "kode": "SAME",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1269,
+    "kode": "SAMF",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1270,
+    "kode": "SAMF",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1271,
+    "kode": "SAMF",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1272,
+    "kode": "SAPX",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1273,
+    "kode": "SAPX",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1274,
+    "kode": "SAPX",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1275,
+    "kode": "SATU",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1276,
+    "kode": "SATU",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1277,
+    "kode": "SATU",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1278,
+    "kode": "SBMA",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1279,
+    "kode": "SBMA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1280,
+    "kode": "SCCO",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1281,
+    "kode": "SCCO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1282,
+    "kode": "SCCO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1283,
+    "kode": "SCMA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1284,
+    "kode": "SCMA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1285,
+    "kode": "SCMA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1286,
+    "kode": "SCNP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1287,
+    "kode": "SCNP",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1288,
+    "kode": "SCNP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1289,
+    "kode": "SCPI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1290,
+    "kode": "SCPI",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1291,
+    "kode": "SCPI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1292,
+    "kode": "SDMU",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1293,
+    "kode": "SDMU",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1294,
+    "kode": "SDMU",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1295,
+    "kode": "SDPC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1296,
+    "kode": "SDPC",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1297,
+    "kode": "SDPC",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1298,
+    "kode": "SEMA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1299,
+    "kode": "SEMA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1300,
+    "kode": "SEMA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1301,
+    "kode": "SGER",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1302,
+    "kode": "SGER",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1303,
+    "kode": "SGER",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1304,
+    "kode": "SGRO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1305,
+    "kode": "SGRO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1306,
+    "kode": "SGRO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1307,
+    "kode": "SHID",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1308,
+    "kode": "SHID",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1309,
+    "kode": "SHID",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1310,
+    "kode": "SHIP",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1311,
+    "kode": "SHIP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1312,
+    "kode": "SHIP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1313,
+    "kode": "SICO",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1314,
+    "kode": "SICO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1315,
+    "kode": "SICO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1316,
+    "kode": "SIDO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1317,
+    "kode": "SIDO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1318,
+    "kode": "SIDO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1319,
+    "kode": "SILO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1320,
+    "kode": "SILO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1321,
+    "kode": "SILO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1322,
+    "kode": "SIMP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1323,
+    "kode": "SIMP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1324,
+    "kode": "SIMP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1325,
+    "kode": "SINI",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1326,
+    "kode": "SINI",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1327,
+    "kode": "SINI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1328,
+    "kode": "SIPD",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1329,
+    "kode": "SIPD",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1330,
+    "kode": "SIPD",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1331,
+    "kode": "SKBM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1332,
+    "kode": "SKBM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1333,
+    "kode": "SKBM",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1334,
+    "kode": "SKLT",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1335,
+    "kode": "SKLT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1336,
+    "kode": "SKLT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1337,
+    "kode": "SKRN",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1338,
+    "kode": "SKRN",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1339,
+    "kode": "SKRN",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1340,
+    "kode": "SLIS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1341,
+    "kode": "SLIS",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1342,
+    "kode": "SLIS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1343,
+    "kode": "SMAR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1344,
+    "kode": "SMAR",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1345,
+    "kode": "SMBR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1346,
+    "kode": "SMBR",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1347,
+    "kode": "SMCB",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1348,
+    "kode": "SMCB",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1349,
+    "kode": "SMCB",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1350,
+    "kode": "SMDM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1351,
+    "kode": "SMDM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1352,
+    "kode": "SMDM",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1353,
+    "kode": "SMDR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1354,
+    "kode": "SMDR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1355,
+    "kode": "SMDR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1356,
+    "kode": "SMGR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1357,
+    "kode": "SMGR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1358,
+    "kode": "SMGR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1359,
+    "kode": "SMKL",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1360,
+    "kode": "SMKL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1361,
+    "kode": "SMKM",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1362,
+    "kode": "SMMT",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1363,
+    "kode": "SMMT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1364,
+    "kode": "SMMT",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1365,
+    "kode": "SMRA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1366,
+    "kode": "SMRA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1367,
+    "kode": "SMRA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1368,
+    "kode": "SMRU",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1369,
+    "kode": "SMRU",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1370,
+    "kode": "SMRU",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1371,
+    "kode": "SMSM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1372,
+    "kode": "SMSM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1373,
+    "kode": "SMSM",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1374,
+    "kode": "SNLK",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1375,
+    "kode": "SNLK",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1376,
+    "kode": "SNLK",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1377,
+    "kode": "SOCI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1378,
+    "kode": "SOCI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1379,
+    "kode": "SOCI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1380,
+    "kode": "SOFA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1381,
+    "kode": "SOFA",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1382,
+    "kode": "SOFA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1383,
+    "kode": "SOHO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1384,
+    "kode": "SOHO",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1385,
+    "kode": "SOHO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1386,
+    "kode": "SONA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1387,
+    "kode": "SONA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1388,
+    "kode": "SONA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1389,
+    "kode": "SOSS",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1390,
+    "kode": "SOSS",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1391,
+    "kode": "SOSS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1392,
+    "kode": "SPMA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1393,
+    "kode": "SPMA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1394,
+    "kode": "SPMA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1395,
+    "kode": "SPTO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1396,
+    "kode": "SPTO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1397,
+    "kode": "SPTO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1398,
+    "kode": "SRAJ",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1399,
+    "kode": "SRAJ",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1400,
+    "kode": "SRAJ",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1401,
+    "kode": "SRSN",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1402,
+    "kode": "SRSN",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1403,
+    "kode": "SRSN",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1404,
+    "kode": "SSIA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1405,
+    "kode": "SSIA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1406,
+    "kode": "SSIA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1407,
+    "kode": "SSMS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1408,
+    "kode": "SSTM",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1409,
+    "kode": "SSTM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1410,
+    "kode": "SSTM",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1411,
+    "kode": "STTP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1412,
+    "kode": "STTP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1413,
+    "kode": "STTP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1414,
+    "kode": "SULI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1415,
+    "kode": "SULI",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1416,
+    "kode": "SULI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1417,
+    "kode": "SUPR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1418,
+    "kode": "SUPR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1419,
+    "kode": "SUPR",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1420,
+    "kode": "SURE",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1421,
+    "kode": "SURE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1422,
+    "kode": "SURE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1423,
+    "kode": "SWAT",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1424,
+    "kode": "SWAT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1425,
+    "kode": "SWAT",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1426,
+    "kode": "SWID",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1427,
+    "kode": "SWID",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1428,
+    "kode": "TALF",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1429,
+    "kode": "TAMA",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1430,
+    "kode": "TAMA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1431,
+    "kode": "TAMA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1432,
+    "kode": "TAMU",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1433,
+    "kode": "TAMU",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1434,
+    "kode": "TAMU",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1435,
+    "kode": "TAPG",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1436,
+    "kode": "TAPG",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1437,
+    "kode": "TAPG",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1438,
+    "kode": "TAYS",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1439,
+    "kode": "TAYS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1440,
+    "kode": "TAYS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1441,
+    "kode": "TBIG",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1442,
+    "kode": "TBIG",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1443,
+    "kode": "TBIG",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1444,
+    "kode": "TBLA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1445,
+    "kode": "TBLA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1446,
+    "kode": "TBLA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1447,
+    "kode": "TBMS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1448,
+    "kode": "TBMS",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1449,
+    "kode": "TBMS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1450,
+    "kode": "TCID",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1451,
+    "kode": "TCID",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1452,
+    "kode": "TCID",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1453,
+    "kode": "TCPI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1454,
+    "kode": "TCPI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1455,
+    "kode": "TCPI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1456,
+    "kode": "TEBE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1457,
+    "kode": "TEBE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1458,
+    "kode": "TEBE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1459,
+    "kode": "TELE",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1460,
+    "kode": "TELE",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1461,
+    "kode": "TELE",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1462,
+    "kode": "TFAS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1463,
+    "kode": "TFAS",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1464,
+    "kode": "TFAS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1465,
+    "kode": "TFCO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1466,
+    "kode": "TFCO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1467,
+    "kode": "TGKA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1468,
+    "kode": "TGKA",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1469,
+    "kode": "TGKA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1470,
+    "kode": "TGRA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1471,
+    "kode": "TINS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1472,
+    "kode": "TINS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1473,
+    "kode": "TINS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1474,
+    "kode": "TIRA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1475,
+    "kode": "TIRA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1476,
+    "kode": "TIRA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1477,
+    "kode": "TKIM",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1478,
+    "kode": "TKIM",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1479,
+    "kode": "TKIM",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1480,
+    "kode": "TMAS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1481,
+    "kode": "TMAS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1482,
+    "kode": "TMAS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1483,
+    "kode": "TMPO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1484,
+    "kode": "TMPO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1485,
+    "kode": "TMPO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1486,
+    "kode": "TNCA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1487,
+    "kode": "TNCA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1488,
+    "kode": "TNCA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1489,
+    "kode": "TOBA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1490,
+    "kode": "TOBA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1491,
+    "kode": "TOBA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1492,
+    "kode": "TOOL",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1493,
+    "kode": "TOOL",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1494,
+    "kode": "TOPS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1495,
+    "kode": "TOPS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1496,
+    "kode": "TOTL",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1497,
+    "kode": "TOTL",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1498,
+    "kode": "TOTL",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1499,
+    "kode": "TOTO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1500,
+    "kode": "TOTO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1501,
+    "kode": "TOTO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1502,
+    "kode": "TOWR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1503,
+    "kode": "TOWR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1504,
+    "kode": "TOWR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1505,
+    "kode": "TPIA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1506,
+    "kode": "TPIA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1507,
+    "kode": "TPIA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1508,
+    "kode": "TPMA",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1509,
+    "kode": "TPMA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1510,
+    "kode": "TPMA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1511,
+    "kode": "TRIN",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1512,
+    "kode": "TRIO",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1513,
+    "kode": "TRIO",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1514,
+    "kode": "TRIO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1515,
+    "kode": "TRIS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1516,
+    "kode": "TRIS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1517,
+    "kode": "TRIS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1518,
+    "kode": "TRJA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1519,
+    "kode": "TRJA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1520,
+    "kode": "TRJA",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1521,
+    "kode": "TRST",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1522,
+    "kode": "TRST",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1523,
+    "kode": "TRST",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1524,
+    "kode": "TRUK",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1525,
+    "kode": "TRUK",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1526,
+    "kode": "TRUK",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1527,
+    "kode": "TSPC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1528,
+    "kode": "TSPC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1529,
+    "kode": "TSPC",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1530,
+    "kode": "True",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1531,
+    "kode": "True",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1532,
+    "kode": "True",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1533,
+    "kode": "UANG",
+    "tahun": 2024,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1534,
+    "kode": "UCID",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1535,
+    "kode": "UCID",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1536,
+    "kode": "UCID",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1537,
+    "kode": "UFOE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1538,
+    "kode": "UFOE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1539,
+    "kode": "UFOE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1540,
+    "kode": "ULTJ",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1541,
+    "kode": "ULTJ",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1542,
+    "kode": "ULTJ",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1543,
+    "kode": "UNIC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1544,
+    "kode": "UNIC",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1545,
+    "kode": "UNIQ",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1546,
+    "kode": "UNIQ",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1547,
+    "kode": "UNIQ",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1548,
+    "kode": "UNSP",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1549,
+    "kode": "UNSP",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1550,
+    "kode": "UNSP",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1551,
+    "kode": "UNTR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1552,
+    "kode": "UNTR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1553,
+    "kode": "UNTR",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1554,
+    "kode": "UNVR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1555,
+    "kode": "UNVR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1556,
+    "kode": "UNVR",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1557,
+    "kode": "UVCR",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1558,
+    "kode": "UVCR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1559,
+    "kode": "UVCR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1560,
+    "kode": "VICI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1561,
+    "kode": "VICI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1562,
+    "kode": "VICI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1563,
+    "kode": "VIVA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1564,
+    "kode": "VIVA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1565,
+    "kode": "VIVA",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1566,
+    "kode": "VOKS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1567,
+    "kode": "VOKS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1568,
+    "kode": "VOKS",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1569,
+    "kode": "WAPO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1570,
+    "kode": "WAPO",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1571,
+    "kode": "WAPO",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1572,
+    "kode": "WEGE",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1573,
+    "kode": "WEGE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1574,
+    "kode": "WEGE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1575,
+    "kode": "WEHA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1576,
+    "kode": "WEHA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1577,
+    "kode": "WEHA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1578,
+    "kode": "WGSH",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1579,
+    "kode": "WGSH",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1580,
+    "kode": "WGSH",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1581,
+    "kode": "WICO",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1582,
+    "kode": "WICO",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1583,
+    "kode": "WICO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1584,
+    "kode": "WIFI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1585,
+    "kode": "WIFI",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1586,
+    "kode": "WIFI",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1587,
+    "kode": "WIIM",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1588,
+    "kode": "WIIM",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1589,
+    "kode": "WIIM",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1590,
+    "kode": "WIKA",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1591,
+    "kode": "WIKA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1592,
+    "kode": "WIKA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1593,
+    "kode": "WINR",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1594,
+    "kode": "WINR",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1595,
+    "kode": "WINR",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1596,
+    "kode": "WINS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1597,
+    "kode": "WINS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1598,
+    "kode": "WINS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1599,
+    "kode": "WMUU",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1600,
+    "kode": "WMUU",
+    "tahun": 2023,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1601,
+    "kode": "WMUU",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1602,
+    "kode": "WOOD",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1603,
+    "kode": "WOOD",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1604,
+    "kode": "WOOD",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1605,
+    "kode": "WOWS",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1606,
+    "kode": "WOWS",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1607,
+    "kode": "WOWS",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1608,
+    "kode": "WSBP",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1609,
+    "kode": "WSBP",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1610,
+    "kode": "WSBP",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1611,
+    "kode": "WSKT",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1612,
+    "kode": "WSKT",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1613,
+    "kode": "WSKT",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1614,
+    "kode": "WTON",
+    "tahun": 2022,
+    "final_alert": "High"
+  },
+  {
+    "id": 1615,
+    "kode": "WTON",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1616,
+    "kode": "WTON",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1617,
+    "kode": "YELO",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1618,
+    "kode": "YELO",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1619,
+    "kode": "ZATA",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1620,
+    "kode": "ZATA",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1621,
+    "kode": "ZINC",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1622,
+    "kode": "ZINC",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1623,
+    "kode": "ZONE",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1624,
+    "kode": "ZONE",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1625,
+    "kode": "ZONE",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1626,
+    "kode": "ZYRX",
+    "tahun": 2022,
+    "final_alert": "Medium"
+  },
+  {
+    "id": 1627,
+    "kode": "ZYRX",
+    "tahun": 2023,
+    "final_alert": "High"
+  },
+  {
+    "id": 1628,
+    "kode": "ZYRX",
+    "tahun": 2024,
+    "final_alert": "High"
+  },
+  {
+    "id": 1629,
+    "kode": "iNAI",
+    "tahun": 2022,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1630,
+    "kode": "iNAI",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1631,
+    "kode": "iNAI",
+    "tahun": 2024,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1632,
+    "kode": "iNCF",
+    "tahun": 2023,
+    "final_alert": "Low"
+  },
+  {
+    "id": 1633,
+    "kode": "iNCF",
+    "tahun": 2024,
+    "final_alert": "High"
+  }
+]

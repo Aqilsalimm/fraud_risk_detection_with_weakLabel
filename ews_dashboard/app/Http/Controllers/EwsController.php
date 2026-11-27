@@ -81,6 +81,18 @@ class EwsController extends Controller
             'High' => 0,
         ], $riskDistribution);
 
+        $combinedScoreDistribution = EwsRecord::select('combined_fraud_status', DB::raw('count(*) as count'))
+            ->groupBy('combined_fraud_status')
+            ->get()
+            ->pluck('count', 'combined_fraud_status')
+            ->toArray();
+
+        $combinedScoreDistribution = array_merge([
+            'Low' => 0,
+            'Medium' => 0,
+            'High' => 0,
+        ], $combinedScoreDistribution);
+
         $sectorAnalysis = EwsRecord::select('sektor')
             ->selectRaw('count(*) as total')
             ->selectRaw('sum(case when final_alert = "High" then 1 else 0 end) as high_risk')
@@ -114,6 +126,7 @@ class EwsController extends Controller
             'stats' => $stats,
             'charts' => [
                 'riskDistribution' => $riskDistribution,
+                'combinedScoreDistribution' => $combinedScoreDistribution,
                 'sectorAnalysis' => $sectorAnalysis,
                 'yearlyTrends' => $yearlyTrends,
             ],
@@ -147,6 +160,11 @@ class EwsController extends Controller
         $rule3 = $record->narrative_risk_score !== null && $record->narrative_risk_score > 60;
         $rule4 = $record->cfo_quality_flag !== null && ($record->cfo_quality_flag === 'Low Quality' || $record->cfo_quality_flag === '1' || $record->cfo_quality_flag === 1);
         $rule5 = $record->revenue_growth !== null && $record->revenue_growth > 0.3;
+
+        // Recalculate weak score dynamically to match the evaluated rules status
+        $record->weak_score = ($rule1 ? 1 : 0) + ($rule2 ? 1 : 0) + ($rule3 ? 1 : 0) + ($rule4 ? 1 : 0) + ($rule5 ? 1 : 0);
+        $record->weak_label_t3 = $record->weak_score >= 3 ? 1 : 0;
+        $record->weak_label_t2 = $record->weak_score >= 2 ? 1 : 0;
 
         // Build features payload for FastAPI XGBoost & SHAP model (16 features)
         $payload = [
@@ -194,9 +212,21 @@ class EwsController extends Controller
                 $data = $response->json();
                 $ml_api_available = true;
                 
-                // Save AI Commentary if returned and not cached in DB
+                // Save AI Commentary and scaled narrative metrics if returned and not cached in DB
+                $dirty = false;
                 if (!empty($data['ai_commentary']) && empty($record->ai_commentary)) {
                     $record->ai_commentary = $data['ai_commentary'];
+                    $dirty = true;
+                }
+                
+                if (isset($data['scores'])) {
+                    $record->sentiment_scaled = $data['scores']['sentiment_scaled'] ?? $record->sentiment_scaled;
+                    $record->risk_words_scaled = $data['scores']['risk_words_scaled'] ?? $record->risk_words_scaled;
+                    $record->readability_scaled = $data['scores']['readability_scaled'] ?? $record->readability_scaled;
+                    $dirty = true;
+                }
+                
+                if ($dirty) {
                     $record->save();
                 }
                 
@@ -348,6 +378,20 @@ class EwsController extends Controller
             ],
         ];
 
+        // Mathematical fallback calculation for scaled narrative metrics if they are null
+        if (is_null($record->sentiment_scaled)) {
+            $sVal = $record->sentiment ?? 0.0;
+            $record->sentiment_scaled = max(0.0, min(100.0, ((1.0 - $sVal) / 2.0) * 100.0));
+        }
+        if (is_null($record->risk_words_scaled)) {
+            $rwVal = $record->risk_words ?? 0.0;
+            $record->risk_words_scaled = max(0.0, min(100.0, ($rwVal / 1500.0) * 100.0));
+        }
+        if (is_null($record->readability_scaled)) {
+            $rVal = $record->readability ?? 0.0;
+            $record->readability_scaled = max(0.0, min(100.0, $rVal));
+        }
+
         return Inertia::render('Ews/Show', [
             'record' => $record,
             'history' => $history,
@@ -385,6 +429,11 @@ class EwsController extends Controller
         $rule3 = $record->narrative_risk_score !== null && $record->narrative_risk_score > 60;
         $rule4 = $record->cfo_quality_flag !== null && ($record->cfo_quality_flag === 'Low Quality' || $record->cfo_quality_flag === '1' || $record->cfo_quality_flag === 1);
         $rule5 = $record->revenue_growth !== null && $record->revenue_growth > 0.3;
+
+        // Recalculate weak score dynamically to match the evaluated rules status
+        $record->weak_score = ($rule1 ? 1 : 0) + ($rule2 ? 1 : 0) + ($rule3 ? 1 : 0) + ($rule4 ? 1 : 0) + ($rule5 ? 1 : 0);
+        $record->weak_label_t3 = $record->weak_score >= 3 ? 1 : 0;
+        $record->weak_label_t2 = $record->weak_score >= 2 ? 1 : 0;
 
         // Build features payload for FastAPI XGBoost & SHAP model (16 features)
         $payload = [
@@ -432,9 +481,21 @@ class EwsController extends Controller
                 $data = $response->json();
                 $ml_api_available = true;
                 
-                // Save AI Commentary if returned and not cached in DB
+                // Save AI Commentary and scaled narrative metrics if returned and not cached in DB
+                $dirty = false;
                 if (!empty($data['ai_commentary']) && empty($record->ai_commentary)) {
                     $record->ai_commentary = $data['ai_commentary'];
+                    $dirty = true;
+                }
+                
+                if (isset($data['scores'])) {
+                    $record->sentiment_scaled = $data['scores']['sentiment_scaled'] ?? $record->sentiment_scaled;
+                    $record->risk_words_scaled = $data['scores']['risk_words_scaled'] ?? $record->risk_words_scaled;
+                    $record->readability_scaled = $data['scores']['readability_scaled'] ?? $record->readability_scaled;
+                    $dirty = true;
+                }
+                
+                if ($dirty) {
                     $record->save();
                 }
                 
@@ -624,6 +685,20 @@ class EwsController extends Controller
             ['feature' => 'net_income_growth_assets', 'name' => 'Net Income Growth / Assets', 'importance' => 0.010057],
             ['feature' => 'asset_growth', 'name' => 'Asset Growth Rate', 'importance' => 0.009250],
         ];
+
+        // Mathematical fallback calculation for scaled narrative metrics if they are null
+        if (is_null($record->sentiment_scaled)) {
+            $sVal = $record->sentiment ?? 0.0;
+            $record->sentiment_scaled = max(0.0, min(100.0, ((1.0 - $sVal) / 2.0) * 100.0));
+        }
+        if (is_null($record->risk_words_scaled)) {
+            $rwVal = $record->risk_words ?? 0.0;
+            $record->risk_words_scaled = max(0.0, min(100.0, ($rwVal / 1500.0) * 100.0));
+        }
+        if (is_null($record->readability_scaled)) {
+            $rVal = $record->readability ?? 0.0;
+            $record->readability_scaled = max(0.0, min(100.0, $rVal));
+        }
 
         $pdf = Pdf::loadView('ews.report_pdf', [
             'record' => $record,
@@ -827,8 +902,11 @@ class EwsController extends Controller
             // Anomaly & NLP
             'anomaly_score_05' => $resData['scores']['anomaly_score_05'],
             'sentiment' => $resData['extracted_narratives']['sentiment'],
+            'sentiment_scaled' => $resData['scores']['sentiment_scaled'] ?? null,
             'risk_words' => $resData['extracted_narratives']['risk_words'],
+            'risk_words_scaled' => $resData['scores']['risk_words_scaled'] ?? null,
             'readability' => $resData['extracted_narratives']['readability'],
+            'readability_scaled' => $resData['scores']['readability_scaled'] ?? null,
             'text_length' => $resData['extracted_narratives']['text_length'],
             
             // Composites

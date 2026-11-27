@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""
-IDX Bulk Document Downloader
-Created by Antigravity (Senior Data Engineer)
-
-This script downloads Financial Statements and Annual Reports of listed non-financial companies
-from the Indonesia Stock Exchange (IDX) website and saves them directly to Google Drive (or local storage).
-It uses curl_cffi to bypass Cloudflare protection without Selenium.
-"""
 
 import os
 import sys
