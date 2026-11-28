@@ -171,6 +171,17 @@
             margin-bottom: 15px;
             font-size: 9.5px;
         }
+        .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+        .dot-red { background-color: #dc2626; }
+        .dot-amber { background-color: #d97706; }
+        .dot-green { background-color: #059669; }
     </style>
 </head>
 <body>
@@ -198,7 +209,7 @@
                 <div style="font-weight: bold; font-size: 9px; color: #64748b; text-transform: uppercase;">Combined EWS Score (Rule-Based)</div>
                 <div class="score-large">{{ number_format($record->combined_fraud_score, 1) }}%</div>
                 <div>
-                    <span class="badge @if($record->combined_fraud_status === 'High') badge-high @elseif($record->combined_fraud_status === 'Medium') badge-medium @else badge-low @endif">
+                    <span class="badge @if($record->combined_fraud_status === 'High' || $record->combined_fraud_status === 'Critical') badge-high @elseif($record->combined_fraud_status === 'Medium') badge-medium @else badge-low @endif">
                         {{ $record->combined_fraud_status }} RISK
                     </span>
                 </div>
@@ -210,11 +221,11 @@
                 <div style="font-weight: bold; font-size: 9px; color: #64748b; text-transform: uppercase;">EWS Final Alert (Combined Intelligence)</div>
                 <div class="score-large" style="font-size: 20px; margin: 12px 0;">
                     @if($record->final_alert === 'High' || $record->final_alert === 'Critical')
-                        🔴 High Risk Outlier
+                        <span class="dot dot-red"></span>High Risk Outlier
                     @elseif($record->final_alert === 'Medium')
-                        🟡 Medium Risk
+                        <span class="dot dot-amber"></span>Medium Risk
                     @else
-                        🟢 Low Risk Normal
+                        <span class="dot dot-green"></span>Low Risk Normal
                     @endif
                 </div>
                 <div>
@@ -251,7 +262,11 @@
                     </tr>
                     <tr>
                         <td style="font-size: 12px; font-weight: bold; color: #1e293b; padding-top: 6px;">
-                            {{ $mlModelBPrediction == 1 ? '🔴 High Risk Outlier' : '🟢 Low Risk Normal' }}
+                            @if($mlModelBPrediction == 1)
+                                <span class="dot dot-red"></span>High Risk Outlier
+                            @else
+                                <span class="dot dot-green"></span>Low Risk Normal
+                            @endif
                         </td>
                         <td style="font-size: 14px; font-weight: 800; color: #4f46e5; text-align: right; padding-top: 4px;">
                             {{ number_format($mlModelBProbability, 2) }}%
@@ -267,7 +282,11 @@
                     </tr>
                     <tr>
                         <td style="font-size: 12px; font-weight: bold; color: #1e293b; padding-top: 6px;">
-                            {{ $mlModelAPrediction == 1 ? '🔴 High Risk Outlier' : '🟢 Low Risk Normal' }}
+                            @if($mlModelAPrediction == 1)
+                                <span class="dot dot-red"></span>High Risk Outlier
+                            @else
+                                <span class="dot dot-green"></span>Low Risk Normal
+                            @endif
                         </td>
                         <td style="font-size: 14px; font-weight: 800; color: #db2777; text-align: right; padding-top: 4px;">
                             {{ number_format($mlModelAProbability, 2) }}%

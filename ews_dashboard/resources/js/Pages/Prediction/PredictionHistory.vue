@@ -51,7 +51,7 @@ const resetSearch = () => {
                 <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700/50 shadow-sm overflow-hidden">
                     
                     <!-- Search Controls -->
-                    <div class="p-5 border-b border-slate-100 dark:border-slate-700/50 bg-slate-50/50 dark:bg-slate-850/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="p-5 border-b border-slate-100 dark:border-slate-700/50 bg-slate-50/50 dark:bg-slate-800/40 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <h4 class="text-base font-bold text-slate-800 dark:text-slate-200">Prediction Logs</h4>
                         
                         <div class="flex items-center gap-2 w-full sm:w-auto">
@@ -65,7 +65,7 @@ const resetSearch = () => {
                             <button @click="applySearch" class="py-1.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow transition duration-200">
                                 Cari
                             </button>
-                            <button @click="resetSearch" class="py-1.5 px-3 bg-slate-200 hover:bg-slate-350 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold transition duration-200">
+                            <button @click="resetSearch" class="py-1.5 px-3 bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold transition duration-200">
                                 Reset
                             </button>
                         </div>

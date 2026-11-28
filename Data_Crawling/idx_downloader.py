@@ -461,6 +461,6 @@ if __name__ == "__main__":
     elif is_colab:
         target_dir = DEFAULT_DRIVE_PATH
     else:
-        target_dir = r"G:\My Drive\Dataset PUI-PT\IDX_Downloads"
+        target_dir = os.getenv("IDX_DOWNLOADS_DIR", os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "IDX_Downloads")))
         
     run_downloader(args.sheet, target_dir)

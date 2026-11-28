@@ -87,12 +87,12 @@ flowchart TD
 ## 🛠️ Rincian Proses & Alur Pengerjaan
 
 ### 📂 1. Data Crawling (Akuisisi Laporan Tahunan)
-*   **IDX Downloader**: Script [`idx_downloader.py`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Data_Crawling/idx_downloader.py) melakukan unduhan otomatis terhadap dokumen laporan tahunan (Annual Report) berformat PDF langsung dari server IDX berdasarkan daftar emiten yang tercantum di [`Rekap_Perusahaan_2021_2024.xlsx`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Data_Crawling/Rekap_Perusahaan_2021_2024.xlsx).
-*   **Retry Mechanism**: Untuk mengatasi pembatasan laju (*rate-limiting*) dan kegagalan jaringan, [`idx_retry_downloader.py`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Data_Crawling/idx_retry_downloader.py) berjalan sebagai agen ketahanan untuk mengunduh ulang dokumen yang gagal hingga seluruh inventori terpenuhi.
+*   **IDX Downloader**: Script [`idx_downloader.py`](Data_Crawling/idx_downloader.py) melakukan unduhan otomatis terhadap dokumen laporan tahunan (Annual Report) berformat PDF langsung dari server IDX berdasarkan daftar emiten yang tercantum di [`Rekap_Perusahaan_2021_2024.xlsx`](Data_Crawling/Rekap_Perusahaan_2021_2024.xlsx).
+*   **Retry Mechanism**: Untuk mengatasi pembatasan laju (*rate-limiting*) dan kegagalan jaringan, [`idx_retry_downloader.py`](Data_Crawling/idx_retry_downloader.py) berjalan sebagai agen ketahanan untuk mengunduh ulang dokumen yang gagal hingga seluruh inventori terpenuhi.
 
 ### 📂 2. Ekstraksi Metrik Keuangan & Beneish M-Score
-*   **Financial Extraction**: Pada file notebook [`2B_financial_extraction.ipynb`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Dashboard_EWS/2B_financial_extraction.ipynb), fakta-fakta angka kunci (seperti *Total Assets, Cash Flow from Operations, Net Income, Revenue, Receivables, Depreciation*) diekstrak secara otomatis dari PDF laporan keuangan.
-*   **Beneish M-Score**: Melalui [`3A_3B_beneish_mscore.ipynb`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Dashboard_EWS/3A_3B_beneish_mscore.ipynb), program menghitung 8 indeks krusial untuk mendeteksi manipulasi laba:
+*   **Financial Extraction**: Pada file notebook [`2B_financial_extraction.ipynb`](Dashboard_EWS/2B_financial_extraction.ipynb), fakta-fakta angka kunci (seperti *Total Assets, Cash Flow from Operations, Net Income, Revenue, Receivables, Depreciation*) diekstrak secara otomatis dari PDF laporan keuangan.
+*   **Beneish M-Score**: Melalui [`3A_3B_beneish_mscore.ipynb`](Dashboard_EWS/3B_beneish_mscore.ipynb), program menghitung 8 indeks krusial untuk mendeteksi manipulasi laba:
     *   **DSRI** (*Days Sales in Receivables Index*) — Mengukur lonjakan piutang yang tidak proporsional dibanding penjualan.
     *   **GMI** (*Gross Margin Index*) — Mengukur penurunan margin laba kotor yang memicu tekanan manipulasi.
     *   **AQI** (*Asset Quality Index*) — Mengukur peningkatan aset non-fisik (potensi penangguhan biaya).
@@ -103,29 +103,29 @@ flowchart TD
     *   **DEPI** (*Depreciation Index*) — Mengukur penurunan tingkat depresiasi aset.
 
 ### 📂 3. Ekstraksi Fitur Teks & Analisis Sentimen (NLP)
-*   **Annual Report Text Mining**: Melalui notebook [`6A_6B_text_features_integration.ipynb`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Dashboard_EWS/6B_text_features_integration.ipynb), sistem mengekstrak konten tekstual laporan tahunan untuk mengukur:
+*   **Annual Report Text Mining**: Melalui notebook [`6A_6B_text_features_integration.ipynb`](Dashboard_EWS/6B_text_features_integration.ipynb), sistem mengekstrak konten tekstual laporan tahunan untuk mengukur:
     *   **Sentiment Score** — Nada bahasa manajemen (optimis vs pesimis/defensif).
     *   **Risk Words Density** — Kerapatan kata-kata berisiko (seperti *krisis, rugi, ketidakpastian, litigasi*).
     *   **Readability Index** — Tingkat keterbacaan laporan (laporan yang sengaja dibuat rumit sering kali berkorelasi dengan upaya penyembunyian fakta kecurangan).
     *   **Text Length** — Panjang teks laporan tahunan secara keseluruhan.
 
 ### 📂 4. Deteksi Anomali & Pelabelan Lemah (Weak Labeling)
-*   **Isolation Forest**: Melalui [`4_anomaly_detection.ipynb`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Dashboard_EWS/4_anomaly_detection.ipynb), model tanpa pengawasan (*unsupervised*) dilatih untuk mendeteksi entitas outlier multivariat yang memiliki pola keuangan menyimpang secara ekstrem dari data populasi. Hasilnya disimpan di [`model_iso_05.joblib`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Dashboard_EWS/model_iso_05.joblib).
+*   **Isolation Forest**: Melalui [`4_anomaly_detection.ipynb`](Dashboard_EWS/4_anomaly_detection.ipynb), model tanpa pengawasan (*unsupervised*) dilatih untuk mendeteksi entitas outlier multivariat yang memiliki pola keuangan menyimpang secara ekstrem dari data populasi. Hasilnya disimpan di [`model_iso_05.joblib`](Dashboard_EWS/model_iso_05.joblib).
 *   **Weak Labeling Rules (T2 & T3)**: Karena ketiadaan label kecurangan historis yang mutlak (*ground-truth*), penelitian ini memformulasikan sistem pelabelan lemah (*weak labeling*) berdasarkan 5 Aturan Audit:
     1.  *Rule 1*: Beneish M-Score > -2.22 (Probabilitas tinggi manipulasi laba).
-    2.  *Rule 2*: Isolation Forest Anomaly Score > 0.3 (Outlier ekstrim).
-    3.  *Rule 3*: Narrative Risk Score > 60 (Tingginya kata risiko/kerumitan bahasa laporan tahunan).
+    2.  *Rule 2*: Isolation Forest Anomaly Label == -1 (Outlier ekstrim, 5% teratas).
+    3.  *Rule 3*: Narrative Risk Score > Persentil ke-95 (Tingginya kata risiko/kerumitan bahasa laporan tahunan).
     4.  *Rule 4*: Kualitas Kas Buruk (Operating Cash Flow jauh lebih rendah dibanding Net Income).
-    5.  *Rule 5*: Penjualan Ekstrem (Sales Growth > 30%).
+    5.  *Rule 5*: Penjualan Ekstrem (Revenue Growth > Persentil ke-95).
 *   Sistem menetapkan label target **Model A (T3)** apabila minimal 3 aturan terpicu, dan **Model B (T2)** apabila minimal 2 aturan terpicu.
 
 ### 📂 5. Pemodelan Machine Learning (XGBoost) & SHAP Explainability
-*   **XGBoost Classifier**: Program melatih algoritma *gradient boosting* pada [`7_8_xgboost_training.ipynb`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Dashboard_EWS/8_xgboost_training.ipynb) untuk memprediksi probabilitas kecurangan berdasarkan 16 fitur gabungan numerik & narasi. Bobot model disimpan sebagai [`model_xgb_a70.joblib`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Dashboard_EWS/model_xgb_a70.joblib) dan [`model_xgb_b80.joblib`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Dashboard_EWS/model_xgb_b80.joblib).
-*   **SHAP Explainability**: Mengatasi masalah *black-box* pada machine learning, notebook [`9_shap_explainability.ipynb`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Dashboard_EWS/9_shap_explainability_a70.ipynb) mengalkulasi nilai SHAP (*Shapley Additive exPlanations*) untuk mengukur kontribusi spesifik setiap metrik keuangan atau tekstual terhadap kenaikan/penurunan risiko kecurangan suatu emiten.
+*   **XGBoost Classifier**: Program melatih algoritma *gradient boosting* pada [`7_8_xgboost_training.ipynb`](Dashboard_EWS/8_xgboost_training.ipynb) untuk memprediksi probabilitas kecurangan berdasarkan 16 fitur gabungan numerik & narasi. Bobot model disimpan sebagai [`model_xgb_a70.joblib`](Dashboard_EWS/model_xgb_a70.joblib) / `.json` dan [`model_xgb_b80.joblib`](Dashboard_EWS/model_xgb_b80.joblib) / `.json`.
+*   **SHAP Explainability**: Mengatasi masalah *black-box* pada machine learning, notebook [`9_shap_explainability.ipynb`](Dashboard_EWS/9_shap_explainability_a70.ipynb) mengalkulasi nilai SHAP (*Shapley Additive exPlanations*) untuk mengukur kontribusi spesifik setiap metrik keuangan atau tekstual terhadap kenaikan/penurunan risiko kecurangan suatu emiten.
 
 ### 📂 6. FastAPI Web Server Integration
-*   Backend python berjalan sebagai microservice menggunakan FastAPI ([`app.py`](file:///c:/Users/MMASZZS123/Documents/Website%20VibeCode/PUI-PT/Dashboard_EWS/app.py)) di port `8000`.
-*   Server menyediakan endpoint `/predict` yang menerima parameter 16 fitur emiten, menghitung probabilitas kecurangan menggunakan model XGBoost, menghitung nilai kontribusi lokal SHAP untuk fitur-fitur teratas, serta mengirimkan prompt terstruktur ke **Google Gemini 1.5 Pro API** untuk menghasilkan penjelasan naratif audit secara real-time.
+*   Backend python berjalan sebagai microservice menggunakan FastAPI ([`app.py`](Dashboard_EWS/app.py)) di port `8000`.
+*   Server menyediakan endpoint `/predict`, `/predict-batch`, dan `/upload-predict` yang menerima parameter 16 fitur emiten, menghitung probabilitas kecurangan menggunakan model XGBoost, menghitung nilai kontribusi lokal SHAP untuk fitur-fitur teratas, serta mengirimkan prompt terstruktur ke **Google Gemini 2.5 Flash API** untuk menghasilkan penjelasan naratif audit secara real-time.
 
 ### 📂 7. Laravel & Vue.js Early Warning System Dashboard
 *   Aplikasi web utama dibangun menggunakan **Laravel Sail (Docker)** di port `8010` dengan frontend **Vue 3 (Inertia.js)** dan **Tailwind CSS**.

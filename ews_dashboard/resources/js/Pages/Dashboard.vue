@@ -55,8 +55,13 @@ const calculateStrokeOffset = (score, radius) => {
 };
 
 const round = (val, decimals = 1) => {
-    if (val === null || val === undefined) return 0;
+    if (val === null || val === undefined || isNaN(val)) return 0;
     return Math.round(val * Math.pow(10, decimals)) / Math.pow(10, decimals);
+};
+
+const pct = (val, total) => {
+    if (!total || total <= 0) return 0;
+    return ((val || 0) / total) * 100;
 };
 </script>
 
@@ -223,18 +228,18 @@ const round = (val, decimals = 1) => {
                                     
                                     <!-- Low segment (Green) -->
                                     <circle cx="18" cy="18" r="15.915" fill="none" stroke="#10b981" stroke-width="3.5"
-                                        :stroke-dasharray="`${(charts.riskDistribution.Low / stats.total_records) * 100} ${100 - (charts.riskDistribution.Low / stats.total_records) * 100}`"
+                                        :stroke-dasharray="`${pct(charts.riskDistribution.Low, stats.total_records)} ${100 - pct(charts.riskDistribution.Low, stats.total_records)}`"
                                         stroke-dashoffset="25" />
                                     
                                     <!-- Medium segment (Orange) -->
                                     <circle cx="18" cy="18" r="15.915" fill="none" stroke="#f59e0b" stroke-width="3.5"
-                                        :stroke-dasharray="`${(charts.riskDistribution.Medium / stats.total_records) * 100} ${100 - (charts.riskDistribution.Medium / stats.total_records) * 100}`"
-                                        :stroke-dashoffset="100 - (charts.riskDistribution.Low / stats.total_records) * 100 + 25" />
+                                        :stroke-dasharray="`${pct(charts.riskDistribution.Medium, stats.total_records)} ${100 - pct(charts.riskDistribution.Medium, stats.total_records)}`"
+                                        :stroke-dashoffset="100 - pct(charts.riskDistribution.Low, stats.total_records) + 25" />
 
-                                    <!-- High segment (Red) -->
+                                    <!-- High & Critical segment (Red) -->
                                     <circle cx="18" cy="18" r="15.915" fill="none" stroke="#ef4444" stroke-width="3.5"
-                                        :stroke-dasharray="`${(charts.riskDistribution.High / stats.total_records) * 100} ${100 - (charts.riskDistribution.High / stats.total_records) * 100}`"
-                                        :stroke-dashoffset="100 - (charts.riskDistribution.Low / stats.total_records) * 100 - (charts.riskDistribution.Medium / stats.total_records) * 100 + 25" />
+                                        :stroke-dasharray="`${pct((charts.riskDistribution.High || 0) + (charts.riskDistribution.Critical || 0), stats.total_records)} ${100 - pct((charts.riskDistribution.High || 0) + (charts.riskDistribution.Critical || 0), stats.total_records)}`"
+                                        :stroke-dashoffset="100 - pct(charts.riskDistribution.Low, stats.total_records) - pct(charts.riskDistribution.Medium, stats.total_records) + 25" />
                                 </svg>
                             </div>
                         </div>
@@ -247,23 +252,23 @@ const round = (val, decimals = 1) => {
                                     <div class="flex items-center justify-between">
                                         <span class="flex items-center gap-1 text-slate-500">
                                             <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                                            High
+                                            High / Crit
                                         </span>
-                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ charts.riskDistribution.High }} <span class="text-[9px] font-medium text-slate-400">({{ round((charts.riskDistribution.High / stats.total_records) * 100, 1) }}%)</span></span>
+                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ (charts.riskDistribution.High || 0) + (charts.riskDistribution.Critical || 0) }} <span class="text-[9px] font-medium text-slate-400">({{ round(pct((charts.riskDistribution.High || 0) + (charts.riskDistribution.Critical || 0), stats.total_records), 1) }}%)</span></span>
                                     </div>
                                     <div class="flex items-center justify-between">
                                         <span class="flex items-center gap-1 text-slate-500">
                                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                                             Medium
                                         </span>
-                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ charts.riskDistribution.Medium }} <span class="text-[9px] font-medium text-slate-400">({{ round((charts.riskDistribution.Medium / stats.total_records) * 100, 1) }}%)</span></span>
+                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ charts.riskDistribution.Medium || 0 }} <span class="text-[9px] font-medium text-slate-400">({{ round(pct(charts.riskDistribution.Medium, stats.total_records), 1) }}%)</span></span>
                                     </div>
                                     <div class="flex items-center justify-between">
                                         <span class="flex items-center gap-1 text-slate-500">
                                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                             Low
                                         </span>
-                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ charts.riskDistribution.Low }} <span class="text-[9px] font-medium text-slate-400">({{ round((charts.riskDistribution.Low / stats.total_records) * 100, 1) }}%)</span></span>
+                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ charts.riskDistribution.Low || 0 }} <span class="text-[9px] font-medium text-slate-400">({{ round(pct(charts.riskDistribution.Low, stats.total_records), 1) }}%)</span></span>
                                     </div>
                                 </div>
                             </div>
@@ -277,21 +282,21 @@ const round = (val, decimals = 1) => {
                                             <span class="w-1.5 h-1.5 rounded-full bg-rose-500/50"></span>
                                             High (>60)
                                         </span>
-                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ charts.combinedScoreDistribution.High }} <span class="text-[9px] font-medium text-slate-400">({{ round((charts.combinedScoreDistribution.High / stats.total_records) * 100, 1) }}%)</span></span>
+                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ (charts.combinedScoreDistribution.High || 0) + (charts.combinedScoreDistribution.Critical || 0) }} <span class="text-[9px] font-medium text-slate-400">({{ round(pct((charts.combinedScoreDistribution.High || 0) + (charts.combinedScoreDistribution.Critical || 0), stats.total_records), 1) }}%)</span></span>
                                     </div>
                                     <div class="flex items-center justify-between">
                                         <span class="flex items-center gap-1 text-slate-500">
                                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500/50"></span>
-                                            Med (35-60)
+                                            Med (30-60)
                                         </span>
-                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ charts.combinedScoreDistribution.Medium }} <span class="text-[9px] font-medium text-slate-400">({{ round((charts.combinedScoreDistribution.Medium / stats.total_records) * 100, 1) }}%)</span></span>
+                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ charts.combinedScoreDistribution.Medium || 0 }} <span class="text-[9px] font-medium text-slate-400">({{ round(pct(charts.combinedScoreDistribution.Medium, stats.total_records), 1) }}%)</span></span>
                                     </div>
                                     <div class="flex items-center justify-between">
                                         <span class="flex items-center gap-1 text-slate-500">
                                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500/50"></span>
-                                            Low (<35)
+                                            Low (&le;30)
                                         </span>
-                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ charts.combinedScoreDistribution.Low }} <span class="text-[9px] font-medium text-slate-400">({{ round((charts.combinedScoreDistribution.Low / stats.total_records) * 100, 1) }}%)</span></span>
+                                        <span class="font-bold text-slate-800 dark:text-slate-200">{{ charts.combinedScoreDistribution.Low || 0 }} <span class="text-[9px] font-medium text-slate-400">({{ round(pct(charts.combinedScoreDistribution.Low, stats.total_records), 1) }}%)</span></span>
                                     </div>
                                 </div>
                             </div>
@@ -388,12 +393,13 @@ const round = (val, decimals = 1) => {
 
                             <!-- Risk Status Filter -->
                             <div>
-                                <label class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Combined Status</label>
+                                <label class="block text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Final Alert Status</label>
                                 <select v-model="status" class="block w-full py-1.5 px-3 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-slate-200">
                                     <option value="">All Risks</option>
                                     <option value="Low">Low Risk</option>
                                     <option value="Medium">Medium Risk</option>
-                                    <option value="High">High Risk</option>
+                                    <option value="High">High / Critical Risk</option>
+                                    <option value="Critical">Critical Only</option>
                                 </select>
                             </div>
 
@@ -495,7 +501,8 @@ const round = (val, decimals = 1) => {
                                                 {{ record.combined_fraud_score !== null ? round(record.combined_fraud_score, 1) + '%' : '-' }}
                                             </span>
                                             <!-- Combined Badge -->
-                                            <span v-if="record.combined_fraud_status === 'High'" class="text-[9px] px-2 py-0.5 rounded-full font-bold bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400 uppercase tracking-wider">High</span>
+                                            <span v-if="record.combined_fraud_status === 'Critical'" class="text-[9px] px-2 py-0.5 rounded-full font-bold bg-rose-600/15 text-rose-700 dark:bg-rose-500/25 dark:text-rose-300 uppercase tracking-wider">Critical</span>
+                                            <span v-else-if="record.combined_fraud_status === 'High'" class="text-[9px] px-2 py-0.5 rounded-full font-bold bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400 uppercase tracking-wider">High</span>
                                             <span v-else-if="record.combined_fraud_status === 'Medium'" class="text-[9px] px-2 py-0.5 rounded-full font-bold bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 uppercase tracking-wider">Medium</span>
                                             <span v-else class="text-[9px] px-2 py-0.5 rounded-full font-bold bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 uppercase tracking-wider">Low</span>
                                         </div>
@@ -582,15 +589,3 @@ const round = (val, decimals = 1) => {
         </div>
     </AuthenticatedLayout>
 </template>
-
-<script>
-// Non-setup helper functions
-export default {
-    methods: {
-        round(value, decimals = 2) {
-            if (value === null || value === undefined) return '';
-            return Number(value).toFixed(decimals);
-        }
-    }
-}
-</script>

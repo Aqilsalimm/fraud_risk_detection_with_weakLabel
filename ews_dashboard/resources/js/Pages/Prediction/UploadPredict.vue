@@ -10,18 +10,29 @@ const props = defineProps({
 // Autocomplete and search state
 const selectedCompany = ref('');
 const showDropdown = ref(false);
-const filteredCompanies = ref([]);
+const filteredCompanies = ref(props.companies || []);
 
 const searchCompany = () => {
     if (!selectedCompany.value) {
-        filteredCompanies.value = props.companies;
+        filteredCompanies.value = props.companies || [];
     } else {
         const query = selectedCompany.value.toLowerCase();
-        filteredCompanies.value = props.companies.filter(c => 
+        filteredCompanies.value = (props.companies || []).filter(c => 
             c.nama_perusahaan.toLowerCase().includes(query) || 
             c.kode.toLowerCase().includes(query)
         );
     }
+};
+
+const onCompanyFocus = () => {
+    searchCompany();
+    showDropdown.value = true;
+};
+
+const hideDropdownDelayed = () => {
+    setTimeout(() => {
+        showDropdown.value = false;
+    }, 150);
 };
 
 const selectCompany = (company) => {
@@ -79,6 +90,9 @@ const triggerLagCheck = async () => {
     checkingLag.value = true;
     try {
         const res = await fetch(route('ews.check-lag', { kode: form.kode, year: form.year }));
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+        }
         const data = await res.json();
         
         lagChecked.value = true;
@@ -166,8 +180,10 @@ const submitForm = () => {
                     
                     <form @submit.prevent="submitForm" class="space-y-6">
                         <!-- Validation Errors -->
-                        <div v-if="form.errors.error" class="p-4 bg-rose-500/15 border border-rose-500/20 text-rose-600 dark:text-rose-400 rounded-xl text-sm font-semibold">
-                            {{ form.errors.error }}
+                        <div v-if="Object.keys(form.errors).length > 0" class="p-4 bg-rose-500/15 border border-rose-500/20 text-rose-600 dark:text-rose-400 rounded-xl text-sm font-semibold space-y-1">
+                            <div v-for="(msg, field) in form.errors" :key="field">
+                                {{ msg }}
+                            </div>
                         </div>
 
                         <!-- Grid Section: Company Metadata -->
@@ -178,7 +194,8 @@ const submitForm = () => {
                                 <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Pilih/Cari Emiten</label>
                                 <input 
                                     v-model="selectedCompany" 
-                                    @focus="showDropdown = true" 
+                                    @focus="onCompanyFocus"
+                                    @blur="hideDropdownDelayed"
                                     @input="searchCompany"
                                     type="text" 
                                     placeholder="Ketik kode saham atau nama..." 

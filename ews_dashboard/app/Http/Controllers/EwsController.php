@@ -37,7 +37,11 @@ class EwsController extends Controller
 
         $status = $request->input('status');
         if ($status) {
-            $query->where('final_alert', $status);
+            if ($status === 'High') {
+                $query->whereIn('final_alert', ['High', 'Critical']);
+            } else {
+                $query->where('final_alert', $status);
+            }
         }
 
         $weakT3 = $request->input('weak_t3');
@@ -59,7 +63,7 @@ class EwsController extends Controller
         $stats = [
             'total_companies' => EwsRecord::distinct('kode')->count('kode'),
             'total_records' => EwsRecord::count(),
-            'high_risk_count' => EwsRecord::where('final_alert', 'High')->count(),
+            'high_risk_count' => EwsRecord::whereIn('final_alert', ['High', 'Critical'])->count(),
             'avg_combined_score' => round(EwsRecord::avg('combined_fraud_score') ?? 0, 2),
             'avg_narrative_risk' => round(EwsRecord::avg('narrative_risk_score') ?? 0, 2),
             'avg_financial_risk' => round(EwsRecord::avg('financial_risk_score') ?? 0, 2),
@@ -69,6 +73,7 @@ class EwsController extends Controller
 
         // 3. Analytics for Charts
         $riskDistribution = EwsRecord::select('final_alert as combined_fraud_status', DB::raw('count(*) as count'))
+            ->whereNotNull('final_alert')
             ->groupBy('final_alert')
             ->get()
             ->pluck('count', 'combined_fraud_status')
@@ -79,9 +84,11 @@ class EwsController extends Controller
             'Low' => 0,
             'Medium' => 0,
             'High' => 0,
+            'Critical' => 0,
         ], $riskDistribution);
 
         $combinedScoreDistribution = EwsRecord::select('combined_fraud_status', DB::raw('count(*) as count'))
+            ->whereNotNull('combined_fraud_status')
             ->groupBy('combined_fraud_status')
             ->get()
             ->pluck('count', 'combined_fraud_status')
@@ -91,11 +98,12 @@ class EwsController extends Controller
             'Low' => 0,
             'Medium' => 0,
             'High' => 0,
+            'Critical' => 0,
         ], $combinedScoreDistribution);
 
         $sectorAnalysis = EwsRecord::select('sektor')
             ->selectRaw('count(*) as total')
-            ->selectRaw('sum(case when final_alert = "High" then 1 else 0 end) as high_risk')
+            ->selectRaw("sum(case when final_alert in ('High', 'Critical') then 1 else 0 end) as high_risk")
             ->selectRaw('avg(combined_fraud_score) as avg_score')
             ->groupBy('sektor')
             ->orderBy('avg_score', 'desc')
@@ -142,31 +150,84 @@ class EwsController extends Controller
         ]);
     }
 
-    /**
-     * Display specific company's risk profile details.
-     */
-    public function show(int $id): Response
+    private function isValidAiCommentary(?string $text): bool
     {
-        $record = EwsRecord::findOrFail($id);
+        if (empty($text)) {
+            return false;
+        }
+        $trimmed = trim($text);
+        return !str_starts_with($trimmed, 'Gagal ') && !str_starts_with($trimmed, 'Terjadi kesalahan ');
+    }
 
-        // Fetch historical records for the same company to show trends
-        $history = EwsRecord::where('kode', $record->kode)
-            ->orderBy('tahun', 'asc')
-            ->get(['id', 'tahun', 'combined_fraud_score', 'financial_risk_score', 'narrative_risk_score', 'weak_score']);
+    /**
+     * Evaluate the 5 weak labeling rules consistently with 7_xgboost_modeling.ipynb and FastAPI.
+     */
+    private function evaluateWeakRules(EwsRecord $record): array
+    {
+        $anomalyThreshold = (float) config('services.ews.anomaly_threshold', 0.509);
+        $narrativeP95 = (float) config('services.ews.narrative_p95', 34.80);
+        $revGrowthP95 = (float) config('services.ews.revenue_growth_p95', 0.8612);
 
-        // Check weak label rules breakdown for audit display
         $rule1 = $record->m_score !== null && $record->m_score > -2.22;
-        $rule2 = $record->anomaly_score_05 !== null && $record->anomaly_score_05 > 0.3; 
-        $rule3 = $record->narrative_risk_score !== null && $record->narrative_risk_score > 60;
+        $rule2 = $record->anomaly_score_05 !== null && $record->anomaly_score_05 > $anomalyThreshold;
+        $rule3 = $record->narrative_risk_score !== null && $record->narrative_risk_score > $narrativeP95;
         $rule4 = $record->cfo_quality_flag !== null && ($record->cfo_quality_flag === 'Low Quality' || $record->cfo_quality_flag === '1' || $record->cfo_quality_flag === 1);
-        $rule5 = $record->revenue_growth !== null && $record->revenue_growth > 0.3;
+        $rule5 = $record->revenue_growth !== null && $record->revenue_growth > $revGrowthP95;
 
-        // Recalculate weak score dynamically to match the evaluated rules status
-        $record->weak_score = ($rule1 ? 1 : 0) + ($rule2 ? 1 : 0) + ($rule3 ? 1 : 0) + ($rule4 ? 1 : 0) + ($rule5 ? 1 : 0);
-        $record->weak_label_t3 = $record->weak_score >= 3 ? 1 : 0;
-        $record->weak_label_t2 = $record->weak_score >= 2 ? 1 : 0;
+        $weakScore = ($rule1 ? 1 : 0) + ($rule2 ? 1 : 0) + ($rule3 ? 1 : 0) + ($rule4 ? 1 : 0) + ($rule5 ? 1 : 0);
 
-        // Build features payload for FastAPI XGBoost & SHAP model (16 features)
+        $rulesStatus = [
+            [
+                'name' => 'Rule 1: Beneish M-Score Tinggi (> -2.22)',
+                'triggered' => $rule1,
+                'description' => 'M-Score is ' . round($record->m_score ?? 0, 2) . ', which indicates ' . ($rule1 ? 'high probability of manipulation.' : 'low probability of manipulation.'),
+                'badge' => $rule1 ? 'danger' : 'success',
+            ],
+            [
+                'name' => 'Rule 2: Isolation Forest Outlier',
+                'triggered' => $rule2,
+                'description' => 'Isolation Forest anomaly score is ' . round($record->anomaly_score_05 ?? 0, 4) . ' (> ' . round($anomalyThreshold, 3) . '), meaning ' . ($rule2 ? 'company is a multivariate financial outlier.' : 'company exhibits normal patterns.'),
+                'badge' => $rule2 ? 'danger' : 'success',
+            ],
+            [
+                'name' => 'Rule 3: Narrative Risk Tinggi (> P95)',
+                'triggered' => $rule3,
+                'description' => 'Narrative risk score is ' . round($record->narrative_risk_score ?? 0, 2) . ' (> ' . round($narrativeP95, 2) . '), reflecting ' . ($rule3 ? 'aberrations in annual report sentiment, readability, and risk disclosures.' : 'normal report readability and sentiment.'),
+                'badge' => $rule3 ? 'danger' : 'success',
+            ],
+            [
+                'name' => 'Rule 4: CFO Quality Buruk',
+                'triggered' => $rule4,
+                'description' => 'CFO Quality Flag is ' . ($record->cfo_quality_flag ?? 'Normal') . '. Net Income is ' . number_format($record->net_income ?? 0) . ' but Operating Cash Flow is ' . number_format($record->cfo ?? 0) . '.',
+                'badge' => $rule4 ? 'danger' : 'success',
+            ],
+            [
+                'name' => 'Rule 5: Revenue Growth Extreme (> P95)',
+                'triggered' => $rule5,
+                'description' => 'Revenue growth rate is ' . round(($record->revenue_growth ?? 0) * 100, 2) . '% (> ' . round($revGrowthP95 * 100, 1) . '%), ' . ($rule5 ? 'exceeding normal operating parameters.' : 'within normal operating parameters.'),
+                'badge' => $rule5 ? 'danger' : 'success',
+            ],
+        ];
+
+        return [
+            'rulesStatus' => $rulesStatus,
+            'weak_score' => $weakScore,
+            'weak_label_t3' => $weakScore >= 3 ? 1 : 0,
+            'weak_label_t2' => $weakScore >= 2 ? 1 : 0,
+        ];
+    }
+
+    /**
+     * Fetch live XGBoost/SHAP predictions & scaled scores from FastAPI (with offline fallback)
+     * without mutating weak_score/weak_label columns in DB.
+     */
+    private function fetchPredictionContext(EwsRecord $record): array
+    {
+        $hasCachedCommentary = $this->isValidAiCommentary($record->ai_commentary);
+        if (!$hasCachedCommentary) {
+            $record->ai_commentary = null;
+        }
+
         $payload = [
             'dsri' => (double) ($record->dsri ?? 1.0),
             'gmi' => (double) ($record->gmi ?? 1.0),
@@ -186,50 +247,56 @@ class EwsController extends Controller
             'anomaly_score_05' => (double) ($record->anomaly_score_05 ?? 0.0),
         ];
 
-        // Only request AI Commentary generation if it does not already exist in DB
-        if (empty($record->ai_commentary)) {
+        if (!$hasCachedCommentary) {
             $payload['nama_perusahaan'] = $record->nama_perusahaan ?? '';
             $payload['kode'] = $record->kode ?? '';
             $payload['year'] = (int) ($record->tahun ?? 0);
             $payload['sektor'] = $record->sektor ?? '';
         }
 
-        // Call FastAPI (Defaulting to host.docker.internal inside Docker container)
-        $fastapi_url = env('FASTAPI_API_URL', 'http://host.docker.internal:8000');
-        $ml_api_available = false;
-        
-        $ml_model_b_probability = null;
-        $ml_model_b_prediction = null;
+        $fastapiUrl = rtrim(config('services.fastapi.url', 'http://host.docker.internal:8000'), '/');
+        $mlApiAvailable = false;
+
+        $mlModelBProbability = null;
+        $mlModelBPrediction = null;
         $featuresImpactB = [];
-        
-        $ml_model_a_probability = null;
-        $ml_model_a_prediction = null;
+
+        $mlModelAProbability = null;
+        $mlModelAPrediction = null;
         $featuresImpactA = [];
 
         try {
-            $response = Http::timeout(30)->post($fastapi_url . '/predict', $payload);
+            $timeout = $hasCachedCommentary ? 5 : 30;
+            $response = Http::timeout($timeout)->post($fastapiUrl . '/predict', $payload);
             if ($response->successful()) {
                 $data = $response->json();
-                $ml_api_available = true;
-                
-                // Save AI Commentary and scaled narrative metrics if returned and not cached in DB
-                $dirty = false;
-                if (!empty($data['ai_commentary']) && empty($record->ai_commentary)) {
+                $mlApiAvailable = true;
+
+                $dbUpdates = [];
+                if (!$hasCachedCommentary && $this->isValidAiCommentary($data['ai_commentary'] ?? null)) {
                     $record->ai_commentary = $data['ai_commentary'];
-                    $dirty = true;
+                    $dbUpdates['ai_commentary'] = $data['ai_commentary'];
                 }
-                
+
                 if (isset($data['scores'])) {
-                    $record->sentiment_scaled = $data['scores']['sentiment_scaled'] ?? $record->sentiment_scaled;
-                    $record->risk_words_scaled = $data['scores']['risk_words_scaled'] ?? $record->risk_words_scaled;
-                    $record->readability_scaled = $data['scores']['readability_scaled'] ?? $record->readability_scaled;
-                    $dirty = true;
+                    if (isset($data['scores']['sentiment_scaled'])) {
+                        $record->sentiment_scaled = $data['scores']['sentiment_scaled'];
+                        $dbUpdates['sentiment_scaled'] = $data['scores']['sentiment_scaled'];
+                    }
+                    if (isset($data['scores']['risk_words_scaled'])) {
+                        $record->risk_words_scaled = $data['scores']['risk_words_scaled'];
+                        $dbUpdates['risk_words_scaled'] = $data['scores']['risk_words_scaled'];
+                    }
+                    if (isset($data['scores']['readability_scaled'])) {
+                        $record->readability_scaled = $data['scores']['readability_scaled'];
+                        $dbUpdates['readability_scaled'] = $data['scores']['readability_scaled'];
+                    }
                 }
-                
-                if ($dirty) {
-                    $record->save();
+
+                if (!empty($dbUpdates)) {
+                    EwsRecord::whereKey($record->id)->update($dbUpdates);
                 }
-                
+
                 $featureLabels = [
                     'dsri' => 'DSRI (Days Sales in Receivables Index)',
                     'gmi' => 'GMI (Gross Margin Index)',
@@ -249,13 +316,11 @@ class EwsController extends Controller
                     'anomaly_score_05' => 'Anomaly Score (Isolation Forest)',
                 ];
 
-                // Parse Model B (t2)
                 $modelBData = $data['model_b'] ?? $data;
-                $ml_model_b_probability = round(($modelBData['fraud_probability'] ?? 0) * 100, 2);
-                $ml_model_b_prediction = $modelBData['fraud_prediction'] ?? 0;
-                
-                $driversB = $modelBData['top_drivers'] ?? [];
-                foreach ($driversB as $driver) {
+                $mlModelBProbability = round(($modelBData['fraud_probability'] ?? 0) * 100, 2);
+                $mlModelBPrediction = $modelBData['fraud_prediction'] ?? 0;
+
+                foreach ($modelBData['top_drivers'] ?? [] as $driver) {
                     $featKey = $driver['feature'];
                     $shapVal = $driver['shap_value'];
                     $featuresImpactB[] = [
@@ -267,14 +332,12 @@ class EwsController extends Controller
                     ];
                 }
 
-                // Parse Model A (t3)
                 $modelAData = $data['model_a'] ?? [];
                 if (!empty($modelAData)) {
-                    $ml_model_a_probability = round(($modelAData['fraud_probability'] ?? 0) * 100, 2);
-                    $ml_model_a_prediction = $modelAData['fraud_prediction'] ?? 0;
-                    
-                    $driversA = $modelAData['top_drivers'] ?? [];
-                    foreach ($driversA as $driver) {
+                    $mlModelAProbability = round(($modelAData['fraud_probability'] ?? 0) * 100, 2);
+                    $mlModelAPrediction = $modelAData['fraud_prediction'] ?? 0;
+
+                    foreach ($modelAData['top_drivers'] ?? [] as $driver) {
                         $featKey = $driver['feature'];
                         $shapVal = $driver['shap_value'];
                         $featuresImpactA[] = [
@@ -291,14 +354,14 @@ class EwsController extends Controller
             \Log::warning("FastAPI Prediction Server connection failed: " . $e->getMessage());
         }
 
-        // Fallback if API is offline or returns error
-        if (!$ml_api_available) {
-            $ml_model_b_probability = round($record->combined_fraud_score ?? 0, 2);
-            $ml_model_b_prediction = $record->weak_label_t2 ?? 0;
+        if (!$mlApiAvailable) {
+            $mlModelBProbability = round($record->combined_fraud_score ?? 0, 2);
+            $mlModelBPrediction = $record->weak_label_t2 ?? 0;
 
-            $ml_model_a_probability = round($record->combined_fraud_score ?? 0, 2);
-            $ml_model_a_prediction = $record->weak_label_t3 ?? 0;
+            $mlModelAProbability = round($record->combined_fraud_score ?? 0, 2);
+            $mlModelAPrediction = $record->weak_label_t3 ?? 0;
 
+            $anomalyThreshold = (float) config('services.ews.anomaly_threshold', 0.509);
             $dummyImpacts = [
                 [
                     'name' => 'TATA (Total Accruals to Total Assets)',
@@ -331,8 +394,8 @@ class EwsController extends Controller
                 [
                     'name' => 'Anomaly Score (Isolation Forest)',
                     'value' => round($record->anomaly_score_05 ?? 0, 4),
-                    'impact' => $record->anomaly_score_05 > 0.3 ? 'High Anomaly Outlier' : 'Normal',
-                    'direction' => $record->anomaly_score_05 > 0.35 ? 'up' : 'down',
+                    'impact' => $record->anomaly_score_05 > $anomalyThreshold ? 'High Anomaly Outlier' : 'Normal',
+                    'direction' => $record->anomaly_score_05 > $anomalyThreshold ? 'up' : 'down',
                     'weight' => ($record->anomaly_score_05 ?? 0) * 45,
                 ],
             ];
@@ -345,40 +408,6 @@ class EwsController extends Controller
             $featuresImpactA = $dummyImpacts;
         }
 
-        $rulesStatus = [
-            [
-                'name' => 'Rule 1: Beneish M-Score Tinggi (> -2.22)',
-                'triggered' => $rule1,
-                'description' => 'M-Score is ' . round($record->m_score ?? 0, 2) . ', which indicates ' . ($rule1 ? 'high probability of manipulation.' : 'low probability of manipulation.'),
-                'badge' => $rule1 ? 'danger' : 'success',
-            ],
-            [
-                'name' => 'Rule 2: Isolation Forest Outlier',
-                'triggered' => $rule2,
-                'description' => 'Isolation Forest anomaly score is ' . round($record->anomaly_score_05 ?? 0, 4) . ' (> 0.3), meaning ' . ($rule2 ? 'company is a multivariate financial outlier.' : 'company exhibits normal patterns.'),
-                'badge' => $rule2 ? 'danger' : 'success',
-            ],
-            [
-                'name' => 'Rule 3: Narrative Risk Tinggi (> 60)',
-                'triggered' => $rule3,
-                'description' => 'Narrative risk score is ' . round($record->narrative_risk_score ?? 0, 2) . ', reflecting ' . ($rule3 ? 'aberrations in annual report sentiment, readability, and risk disclosures.' : 'normal report readability and sentiment.'),
-                'badge' => $rule3 ? 'danger' : 'success',
-            ],
-            [
-                'name' => 'Rule 4: CFO Quality Buruk',
-                'triggered' => $rule4,
-                'description' => 'CFO Quality Flag is ' . ($record->cfo_quality_flag ?? 'Normal') . '. Net Income is ' . number_format($record->net_income ?? 0) . ' but Operating Cash Flow is ' . number_format($record->cfo ?? 0) . '.',
-                'badge' => $rule4 ? 'danger' : 'success',
-            ],
-            [
-                'name' => 'Rule 5: Revenue Growth Extreme (> 30%)',
-                'triggered' => $rule5,
-                'description' => 'Revenue growth rate is ' . round(($record->revenue_growth ?? 0) * 100, 2) . '%, exceeding normal operating parameters.',
-                'badge' => $rule5 ? 'danger' : 'success',
-            ],
-        ];
-
-        // Mathematical fallback calculation for scaled narrative metrics if they are null
         if (is_null($record->sentiment_scaled)) {
             $sVal = $record->sentiment ?? 0.0;
             $record->sentiment_scaled = max(0.0, min(100.0, ((1.0 - $sVal) / 2.0) * 100.0));
@@ -392,23 +421,54 @@ class EwsController extends Controller
             $record->readability_scaled = max(0.0, min(100.0, $rVal));
         }
 
-        return Inertia::render('Ews/Show', [
+        return [
+            'mlApiAvailable' => $mlApiAvailable,
+            'mlModelBProbability' => $mlModelBProbability,
+            'mlModelBPrediction' => $mlModelBPrediction,
+            'featuresImpactB' => $featuresImpactB,
+            'mlModelAProbability' => $mlModelAProbability,
+            'mlModelAPrediction' => $mlModelAPrediction,
+            'featuresImpactA' => $featuresImpactA,
+        ];
+    }
+
+    /**
+     * Display specific company's risk profile details.
+     */
+    public function show(int $id): Response
+    {
+        $record = EwsRecord::findOrFail($id);
+
+        // Fetch historical records for the same company to show trends
+        $history = EwsRecord::where('kode', $record->kode)
+            ->orderBy('tahun', 'asc')
+            ->get(['id', 'tahun', 'combined_fraud_score', 'financial_risk_score', 'narrative_risk_score', 'weak_score']);
+
+        $rulesEval = $this->evaluateWeakRules($record);
+        $mlContext = $this->fetchPredictionContext($record);
+
+        // Attach evaluated weak rules and previous year (t-1) values in-memory for display only (after DB updates)
+        $record->weak_score = $rulesEval['weak_score'];
+        $record->weak_label_t3 = $rulesEval['weak_label_t3'];
+        $record->weak_label_t2 = $rulesEval['weak_label_t2'];
+
+        $lagRecord = EwsRecord::where('kode', $record->kode)
+            ->where('tahun', $record->tahun - 1)
+            ->first(['total_assets', 'revenue', 'receivables', 'net_income']);
+
+        if ($lagRecord) {
+            $record->setAttribute('total_assets_lag', $lagRecord->total_assets);
+            $record->setAttribute('revenue_lag', $lagRecord->revenue);
+            $record->setAttribute('receivables_lag', $lagRecord->receivables);
+            $record->setAttribute('net_income_lag', $lagRecord->net_income);
+        }
+
+        return Inertia::render('Ews/Show', array_merge([
             'record' => $record,
             'history' => $history,
-            'rulesStatus' => $rulesStatus,
-            'mlApiAvailable' => $ml_api_available,
+            'rulesStatus' => $rulesEval['rulesStatus'],
             'aiCommentary' => $record->ai_commentary,
-            
-            // Model B props
-            'mlModelBProbability' => $ml_model_b_probability,
-            'mlModelBPrediction' => $ml_model_b_prediction,
-            'featuresImpactB' => $featuresImpactB,
-
-            // Model A props
-            'mlModelAProbability' => $ml_model_a_probability,
-            'mlModelAPrediction' => $ml_model_a_prediction,
-            'featuresImpactA' => $featuresImpactA,
-        ]);
+        ], $mlContext));
     }
 
     /**
@@ -423,229 +483,12 @@ class EwsController extends Controller
             ->orderBy('tahun', 'asc')
             ->get(['id', 'tahun', 'combined_fraud_score', 'financial_risk_score', 'narrative_risk_score', 'weak_score']);
 
-        // Check weak label rules breakdown for audit display
-        $rule1 = $record->m_score !== null && $record->m_score > -2.22;
-        $rule2 = $record->anomaly_score_05 !== null && $record->anomaly_score_05 > 0.3; 
-        $rule3 = $record->narrative_risk_score !== null && $record->narrative_risk_score > 60;
-        $rule4 = $record->cfo_quality_flag !== null && ($record->cfo_quality_flag === 'Low Quality' || $record->cfo_quality_flag === '1' || $record->cfo_quality_flag === 1);
-        $rule5 = $record->revenue_growth !== null && $record->revenue_growth > 0.3;
+        $rulesEval = $this->evaluateWeakRules($record);
+        $mlContext = $this->fetchPredictionContext($record);
 
-        // Recalculate weak score dynamically to match the evaluated rules status
-        $record->weak_score = ($rule1 ? 1 : 0) + ($rule2 ? 1 : 0) + ($rule3 ? 1 : 0) + ($rule4 ? 1 : 0) + ($rule5 ? 1 : 0);
-        $record->weak_label_t3 = $record->weak_score >= 3 ? 1 : 0;
-        $record->weak_label_t2 = $record->weak_score >= 2 ? 1 : 0;
-
-        // Build features payload for FastAPI XGBoost & SHAP model (16 features)
-        $payload = [
-            'dsri' => (double) ($record->dsri ?? 1.0),
-            'gmi' => (double) ($record->gmi ?? 1.0),
-            'aqi' => (double) ($record->aqi ?? 1.0),
-            'sgi' => (double) ($record->sgi ?? 1.0),
-            'lvgi' => (double) ($record->lvgi ?? 1.0),
-            'tata' => (double) ($record->tata ?? 0.0),
-            'sgai' => (double) ($record->sgai ?? 1.0),
-            'revenue_growth' => (double) ($record->revenue_growth ?? 0.0),
-            'asset_growth' => (double) ($record->asset_growth ?? 0.0),
-            'net_income_growth_assets' => (double) ($record->net_income_growth_assets ?? 0.0),
-            'cfo_to_net_income' => (double) ($record->cfo_to_net_income ?? 0.0),
-            'sentiment' => (double) ($record->sentiment ?? 0.0),
-            'risk_words' => (double) ($record->risk_words ?? 0.0),
-            'readability' => (double) ($record->readability ?? 0.0),
-            'text_length' => (double) ($record->text_length ?? 0.0),
-            'anomaly_score_05' => (double) ($record->anomaly_score_05 ?? 0.0),
-        ];
-
-        // Only request AI Commentary generation if it does not already exist in DB
-        if (empty($record->ai_commentary)) {
-            $payload['nama_perusahaan'] = $record->nama_perusahaan ?? '';
-            $payload['kode'] = $record->kode ?? '';
-            $payload['year'] = (int) ($record->tahun ?? 0);
-            $payload['sektor'] = $record->sektor ?? '';
-        }
-
-        // Call FastAPI (Defaulting to host.docker.internal inside Docker container)
-        $fastapi_url = env('FASTAPI_API_URL', 'http://host.docker.internal:8000');
-        $ml_api_available = false;
-        
-        $ml_model_b_probability = null;
-        $ml_model_b_prediction = null;
-        $featuresImpactB = [];
-        
-        $ml_model_a_probability = null;
-        $ml_model_a_prediction = null;
-        $featuresImpactA = [];
-
-        try {
-            $response = Http::timeout(30)->post($fastapi_url . '/predict', $payload);
-            if ($response->successful()) {
-                $data = $response->json();
-                $ml_api_available = true;
-                
-                // Save AI Commentary and scaled narrative metrics if returned and not cached in DB
-                $dirty = false;
-                if (!empty($data['ai_commentary']) && empty($record->ai_commentary)) {
-                    $record->ai_commentary = $data['ai_commentary'];
-                    $dirty = true;
-                }
-                
-                if (isset($data['scores'])) {
-                    $record->sentiment_scaled = $data['scores']['sentiment_scaled'] ?? $record->sentiment_scaled;
-                    $record->risk_words_scaled = $data['scores']['risk_words_scaled'] ?? $record->risk_words_scaled;
-                    $record->readability_scaled = $data['scores']['readability_scaled'] ?? $record->readability_scaled;
-                    $dirty = true;
-                }
-                
-                if ($dirty) {
-                    $record->save();
-                }
-                
-                $featureLabels = [
-                    'dsri' => 'DSRI (Days Sales in Receivables Index)',
-                    'gmi' => 'GMI (Gross Margin Index)',
-                    'aqi' => 'AQI (Asset Quality Index)',
-                    'sgi' => 'SGI (Sales Growth Index)',
-                    'lvgi' => 'LVGI (Leverage Index)',
-                    'tata' => 'TATA (Total Accruals to Total Assets)',
-                    'sgai' => 'SGAI (Sales General & Admin Index)',
-                    'revenue_growth' => 'Revenue Growth Rate',
-                    'asset_growth' => 'Asset Growth Rate',
-                    'net_income_growth_assets' => 'Net Income Growth / Assets',
-                    'cfo_to_net_income' => 'CFO to Net Income Ratio',
-                    'sentiment' => 'Narrative Sentiment',
-                    'risk_words' => 'Risk Words Frequency',
-                    'readability' => 'Readability Index',
-                    'text_length' => 'Text Length',
-                    'anomaly_score_05' => 'Anomaly Score (Isolation Forest)',
-                ];
-
-                // Parse Model B (t2)
-                $modelBData = $data['model_b'] ?? $data;
-                $ml_model_b_probability = round(($modelBData['fraud_probability'] ?? 0) * 100, 2);
-                $ml_model_b_prediction = $modelBData['fraud_prediction'] ?? 0;
-                
-                $driversB = $modelBData['top_drivers'] ?? [];
-                foreach ($driversB as $driver) {
-                    $featKey = $driver['feature'];
-                    $shapVal = $driver['shap_value'];
-                    $featuresImpactB[] = [
-                        'name' => $featureLabels[$featKey] ?? $featKey,
-                        'value' => round($record->{$featKey} ?? 0, 4),
-                        'impact' => $shapVal > 0 ? 'Pushes Risk Up' : 'Pushes Risk Down',
-                        'direction' => $shapVal > 0 ? 'up' : 'down',
-                        'weight' => abs($shapVal),
-                    ];
-                }
-
-                // Parse Model A (t3)
-                $modelAData = $data['model_a'] ?? [];
-                if (!empty($modelAData)) {
-                    $ml_model_a_probability = round(($modelAData['fraud_probability'] ?? 0) * 100, 2);
-                    $ml_model_a_prediction = $modelAData['fraud_prediction'] ?? 0;
-                    
-                    $driversA = $modelAData['top_drivers'] ?? [];
-                    foreach ($driversA as $driver) {
-                        $featKey = $driver['feature'];
-                        $shapVal = $driver['shap_value'];
-                        $featuresImpactA[] = [
-                            'name' => $featureLabels[$featKey] ?? $featKey,
-                            'value' => round($record->{$featKey} ?? 0, 4),
-                            'impact' => $shapVal > 0 ? 'Pushes Risk Up' : 'Pushes Risk Down',
-                            'direction' => $shapVal > 0 ? 'up' : 'down',
-                            'weight' => abs($shapVal),
-                        ];
-                    }
-                }
-            }
-        } catch (\Exception $e) {
-            \Log::warning("FastAPI Prediction Server connection failed: " . $e->getMessage());
-        }
-
-        // Fallback if API is offline or returns error
-        if (!$ml_api_available) {
-            $ml_model_b_probability = round($record->combined_fraud_score ?? 0, 2);
-            $ml_model_b_prediction = $record->weak_label_t2 ?? 0;
-
-            $ml_model_a_probability = round($record->combined_fraud_score ?? 0, 2);
-            $ml_model_a_prediction = $record->weak_label_t3 ?? 0;
-
-            $dummyImpacts = [
-                [
-                    'name' => 'TATA (Total Accruals to Total Assets)',
-                    'value' => round($record->tata ?? 0, 4),
-                    'impact' => $record->tata > 0.05 ? 'High Accruals Risk' : 'Normal',
-                    'direction' => $record->tata > 0.02 ? 'up' : 'down',
-                    'weight' => abs($record->tata ?? 0) * 15,
-                ],
-                [
-                    'name' => 'CFO to Net Income Ratio',
-                    'value' => round($record->cfo_to_net_income ?? 0, 4),
-                    'impact' => $record->cfo_quality_flag === 'Low Quality' ? 'Low Quality CFO' : 'Normal',
-                    'direction' => $record->cfo_quality_flag === 'Low Quality' ? 'up' : 'down',
-                    'weight' => $record->cfo_quality_flag === 'Low Quality' ? 22.5 : 5.0,
-                ],
-                [
-                    'name' => 'SGI (Sales Growth Index)',
-                    'value' => round($record->sgi ?? 0, 4),
-                    'impact' => $record->sgi > 1.2 ? 'Extreme Sales Growth' : 'Normal',
-                    'direction' => $record->sgi > 1.15 ? 'up' : 'down',
-                    'weight' => abs(($record->sgi ?? 1) - 1) * 10 + 2,
-                ],
-                [
-                    'name' => 'Risk Words (Narrative Density)',
-                    'value' => $record->risk_words ?? 0,
-                    'impact' => $record->risk_words > 80 ? 'High Risk Words Density' : 'Normal',
-                    'direction' => $record->risk_words > 60 ? 'up' : 'down',
-                    'weight' => ($record->risk_words ?? 0) / 10,
-                ],
-                [
-                    'name' => 'Anomaly Score (Isolation Forest)',
-                    'value' => round($record->anomaly_score_05 ?? 0, 4),
-                    'impact' => $record->anomaly_score_05 > 0.3 ? 'High Anomaly Outlier' : 'Normal',
-                    'direction' => $record->anomaly_score_05 > 0.35 ? 'up' : 'down',
-                    'weight' => ($record->anomaly_score_05 ?? 0) * 45,
-                ],
-            ];
-
-            usort($dummyImpacts, function ($a, $b) {
-                return $b['weight'] <=> $a['weight'];
-            });
-
-            $featuresImpactB = $dummyImpacts;
-            $featuresImpactA = $dummyImpacts;
-        }
-
-        $rulesStatus = [
-            [
-                'name' => 'Rule 1: Beneish M-Score Tinggi (> -2.22)',
-                'triggered' => $rule1,
-                'description' => 'M-Score is ' . round($record->m_score ?? 0, 2) . ', which indicates ' . ($rule1 ? 'high probability of manipulation.' : 'low probability of manipulation.'),
-                'badge' => $rule1 ? 'danger' : 'success',
-            ],
-            [
-                'name' => 'Rule 2: Isolation Forest Outlier',
-                'triggered' => $rule2,
-                'description' => 'Isolation Forest anomaly score is ' . round($record->anomaly_score_05 ?? 0, 4) . ' (> 0.3), meaning ' . ($rule2 ? 'company is a multivariate financial outlier.' : 'company exhibits normal patterns.'),
-                'badge' => $rule2 ? 'danger' : 'success',
-            ],
-            [
-                'name' => 'Rule 3: Narrative Risk Tinggi (> 60)',
-                'triggered' => $rule3,
-                'description' => 'Narrative risk score is ' . round($record->narrative_risk_score ?? 0, 2) . ', reflecting ' . ($rule3 ? 'aberrations in annual report sentiment, readability, and risk disclosures.' : 'normal report readability and sentiment.'),
-                'badge' => $rule3 ? 'danger' : 'success',
-            ],
-            [
-                'name' => 'Rule 4: CFO Quality Buruk',
-                'triggered' => $rule4,
-                'description' => 'CFO Quality Flag is ' . ($record->cfo_quality_flag ?? 'Normal') . '. Net Income is ' . number_format($record->net_income ?? 0) . ' but Operating Cash Flow is ' . number_format($record->cfo ?? 0) . '.',
-                'badge' => $rule4 ? 'danger' : 'success',
-            ],
-            [
-                'name' => 'Rule 5: Revenue Growth Extreme (> 30%)',
-                'triggered' => $rule5,
-                'description' => 'Revenue growth rate is ' . round(($record->revenue_growth ?? 0) * 100, 2) . '%, exceeding normal operating parameters.',
-                'badge' => $rule5 ? 'danger' : 'success',
-            ],
-        ];
+        $record->weak_score = $rulesEval['weak_score'];
+        $record->weak_label_t3 = $rulesEval['weak_label_t3'];
+        $record->weak_label_t2 = $rulesEval['weak_label_t2'];
 
         // Global SHAP lists
         $globalShapModelA = [
@@ -686,41 +529,14 @@ class EwsController extends Controller
             ['feature' => 'asset_growth', 'name' => 'Asset Growth Rate', 'importance' => 0.009250],
         ];
 
-        // Mathematical fallback calculation for scaled narrative metrics if they are null
-        if (is_null($record->sentiment_scaled)) {
-            $sVal = $record->sentiment ?? 0.0;
-            $record->sentiment_scaled = max(0.0, min(100.0, ((1.0 - $sVal) / 2.0) * 100.0));
-        }
-        if (is_null($record->risk_words_scaled)) {
-            $rwVal = $record->risk_words ?? 0.0;
-            $record->risk_words_scaled = max(0.0, min(100.0, ($rwVal / 1500.0) * 100.0));
-        }
-        if (is_null($record->readability_scaled)) {
-            $rVal = $record->readability ?? 0.0;
-            $record->readability_scaled = max(0.0, min(100.0, $rVal));
-        }
-
-        $pdf = Pdf::loadView('ews.report_pdf', [
+        $pdf = Pdf::loadView('ews.report_pdf', array_merge([
             'record' => $record,
             'history' => $history,
-            'rulesStatus' => $rulesStatus,
-            'mlApiAvailable' => $ml_api_available,
+            'rulesStatus' => $rulesEval['rulesStatus'],
             'aiCommentary' => $record->ai_commentary,
-            
-            // Model B props
-            'mlModelBProbability' => $ml_model_b_probability,
-            'mlModelBPrediction' => $ml_model_b_prediction,
-            'featuresImpactB' => $featuresImpactB,
-
-            // Model A props
-            'mlModelAProbability' => $ml_model_a_probability,
-            'mlModelAPrediction' => $ml_model_a_prediction,
-            'featuresImpactA' => $featuresImpactA,
-
-            // Global SHAP lists
             'globalShapModelA' => $globalShapModelA,
             'globalShapModelB' => $globalShapModelB,
-        ]);
+        ], $mlContext));
 
         return $pdf->download("EWS_Fraud_Report_{$record->kode}_{$record->tahun}.pdf");
     }
@@ -842,8 +658,9 @@ class EwsController extends Controller
         ], $lagData);
         
         // Call FastAPI
+        $fastapiUrl = rtrim(config('services.fastapi.url', 'http://host.docker.internal:8000'), '/');
         try {
-            $response = $apiPost->timeout(60)->post('http://host.docker.internal:8000/upload-predict', $postData);
+            $response = $apiPost->timeout(60)->post($fastapiUrl . '/upload-predict', $postData);
         } catch (\Exception $e) {
             return back()->withErrors(['error' => 'Gagal menghubungi server FastAPI ML: ' . $e->getMessage()]);
         }
@@ -923,7 +740,7 @@ class EwsController extends Controller
             'weak_label_t2' => $resData['weak_labeling']['weak_label_t2'],
             
             // AI Commentary
-            'ai_commentary' => $resData['ai_commentary'] ?? null,
+            'ai_commentary' => $this->isValidAiCommentary($resData['ai_commentary'] ?? null) ? $resData['ai_commentary'] : null,
         ];
         
         // Update or insert EWS record

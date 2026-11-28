@@ -8,12 +8,14 @@ import re
 import tempfile
 import requests
 import json
+from contextlib import asynccontextmanager
 from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional, List
+import xgboost as xgb
 
 try:
     import pytesseract
@@ -31,24 +33,10 @@ try:
 except ImportError:
     pytesseract = None
 
-# Initialize FastAPI App
-app = FastAPI(
-    title="EWS Fraud Prediction API",
-    description="API Pendeteksi Risiko Fraud Emiten berbasis Keuangan & Analisis Laporan Tahunan dengan Penjelasan SHAP (Menggunakan Model A & B).",
-    version="1.1.0"
-)
-
-# Enable CORS for frontend/Laravel integration
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
 # File Paths
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_B_JSON_PATH = os.path.join(CURRENT_DIR, "model_xgb_b80.json")
+MODEL_A_JSON_PATH = os.path.join(CURRENT_DIR, "model_xgb_a70.json")
 MODEL_B_PATH = os.path.join(CURRENT_DIR, "model_xgb_b80.joblib")
 MODEL_A_PATH = os.path.join(CURRENT_DIR, "model_xgb_a70.joblib")
 DATASET_PATH = os.path.join(CURRENT_DIR, "Final_EWS_Dataset.xlsx")
@@ -66,9 +54,91 @@ model_iso_05 = None
 m_min, m_max = -5.0, 5.0
 a_min, a_max = 0.2, 0.8
 sentiment_min, sentiment_max = -1.0, 1.0
-risk_words_min, risk_words_max = 0, 1500
-readability_min, readability_max = 0, 100
-rev_growth_p95 = 1.0
+risk_words_min, risk_words_max = 0.0, 1500.0
+readability_min, readability_max = 0.0, 100.0
+rev_growth_p95 = 0.861226
+narrative_risk_p95 = 34.796981
+
+
+def _load_xgb_model(json_path: str, joblib_path: str, label: str):
+    """Load XGBoost classifier from native JSON first (version-portable), falling back to joblib."""
+    if os.path.exists(json_path):
+        clf = xgb.XGBClassifier()
+        clf.load_model(json_path)
+        print(f"XGBoost {label} loaded from JSON.")
+        return clf
+    if os.path.exists(joblib_path):
+        clf = joblib.load(joblib_path)
+        print(f"XGBoost {label} loaded from joblib.")
+        return clf
+    return None
+
+
+def load_all_models():
+    global model_b, model_a, explainer_b, explainer_a, imputer_anomaly, scaler_anomaly, model_iso_05
+    global m_min, m_max, a_min, a_max, sentiment_min, sentiment_max, risk_words_min, risk_words_max, readability_min, readability_max, rev_growth_p95, narrative_risk_p95
+
+    try:
+        model_b = _load_xgb_model(MODEL_B_JSON_PATH, MODEL_B_PATH, "Model B (80%)")
+        if model_b is not None:
+            explainer_b = shap.TreeExplainer(model_b)
+    except Exception as e:
+        print(f"Error loading Model B: {e}")
+
+    try:
+        model_a = _load_xgb_model(MODEL_A_JSON_PATH, MODEL_A_PATH, "Model A (70%)")
+        if model_a is not None:
+            explainer_a = shap.TreeExplainer(model_a)
+    except Exception as e:
+        print(f"Error loading Model A: {e}")
+
+    # Load Anomaly detection components
+    try:
+        imputer_anomaly = joblib.load(os.path.join(CURRENT_DIR, "imputer_anomaly.joblib"))
+        scaler_anomaly = joblib.load(os.path.join(CURRENT_DIR, "scaler_anomaly.joblib"))
+        model_iso_05 = joblib.load(os.path.join(CURRENT_DIR, "model_iso_05.joblib"))
+        print("Anomaly models loaded.")
+    except Exception as e:
+        print(f"Error loading Anomaly models: {e}")
+
+    # Load Reference dataset limits
+    if os.path.exists(DATASET_PATH):
+        try:
+            df_ref = pd.read_excel(DATASET_PATH)
+            m_min, m_max = float(df_ref['m_score'].min()), float(df_ref['m_score'].max())
+            a_min, a_max = float(df_ref['anomaly_score_05'].min()), float(df_ref['anomaly_score_05'].max())
+            sentiment_min, sentiment_max = float(df_ref['sentiment'].min()), float(df_ref['sentiment'].max())
+            risk_words_min, risk_words_max = float(df_ref['risk_words'].min()), float(df_ref['risk_words'].max())
+            readability_min, readability_max = float(df_ref['readability'].min()), float(df_ref['readability'].max())
+            rev_growth_p95 = float(df_ref['revenue_growth'].quantile(0.95))
+            narrative_risk_p95 = float(df_ref['narrative_risk_score'].quantile(0.95))
+            print("Reference dataset scaling limits initialized.")
+        except Exception as e:
+            print(f"Error reading dataset reference limits: {e}")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    load_all_models()
+    yield
+
+
+# Initialize FastAPI App
+app = FastAPI(
+    title="EWS Fraud Prediction API",
+    description="API Pendeteksi Risiko Fraud Emiten berbasis Keuangan & Analisis Laporan Tahunan dengan Penjelasan SHAP (Menggunakan Model A & B).",
+    version="1.2.0",
+    lifespan=lifespan,
+)
+
+# Enable CORS for frontend/Laravel integration (credentials disabled with wildcard origin)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 features = [
     "dsri", "gmi", "aqi", "sgi", "lvgi", "tata", "sgai",
@@ -135,10 +205,17 @@ def clean_numeric(val_str):
     elif val_str.startswith('-'):
         is_negative = True
         val_str = val_str[1:].strip()
-    cleaned = "".join([c for c in val_str if c.isdigit()])
-    if not cleaned:
-        return 0.0
-    val = float(cleaned)
+
+    # Preserve decimal part when formatted with trailing 1-2 decimal digits (e.g. 1,234.56 or 1.234,56)
+    dec_match = re.search(r'([.,])(\d{1,2})$', val_str)
+    if dec_match and val_str.count(dec_match.group(1)) == 1:
+        int_part = "".join(c for c in val_str[:dec_match.start()] if c.isdigit()) or "0"
+        val = float(f"{int_part}.{dec_match.group(2)}")
+    else:
+        cleaned = "".join([c for c in val_str if c.isdigit()])
+        if not cleaned:
+            return 0.0
+        val = float(cleaned)
     if is_negative:
         val = -val
     return val
@@ -235,10 +312,27 @@ def calculate_readability_lix(raw_text):
     long_words = sum(1 for w in words if len(w) > 6)
     return (word_count / sentence_count) + (long_words * 100 / word_count)
 
-def safe_divide(num, denom):
+def safe_divide(num, denom, default=0.0):
     if denom == 0 or pd.isna(denom) or pd.isna(num):
-        return 1.0
+        return default
     return float(num / denom)
+
+
+def compute_scaled_scores(sentiment: float, risk_words: float, readability: float) -> dict:
+    """Scale raw narrative features into 0-100 risk sub-scores using reference bounds."""
+    s_span = sentiment_max - sentiment_min
+    rw_span = risk_words_max - risk_words_min
+    r_span = readability_max - readability_min
+
+    sentiment_scaled = float((sentiment_max - sentiment) / s_span * 100.0) if s_span > 0 else 0.0
+    risk_words_scaled = float((risk_words - risk_words_min) / rw_span * 100.0) if rw_span > 0 else 0.0
+    readability_scaled = float((readability - readability_min) / r_span * 100.0) if r_span > 0 else 0.0
+
+    return {
+        "sentiment_scaled": max(0.0, min(100.0, sentiment_scaled)),
+        "risk_words_scaled": max(0.0, min(100.0, risk_words_scaled)),
+        "readability_scaled": max(0.0, min(100.0, readability_scaled)),
+    }
 
 class PredictPayload(BaseModel):
     dsri: float
@@ -272,16 +366,19 @@ def generate_gemini_commentary(
     scores: dict,
     model_b: dict,
     model_a: dict
-) -> str:
+) -> Optional[str]:
     this_path = Path(__file__).resolve().parent
-    path_to_env = this_path.parent / 'ews_dashboard' / '.env'
-    load_dotenv(dotenv_path=path_to_env)
-    
-    api_key = os.getenv("GEMINI_API_KEY")
-    print("\n=========================")
-    print("GEMINI API KEY:")
-    print(api_key)
-    print("=========================\n")
+    local_env = this_path / '.env'
+    laravel_env = this_path.parent / 'ews_dashboard' / '.env'
+    if local_env.exists():
+        load_dotenv(dotenv_path=local_env, override=False)
+    if laravel_env.exists():
+        load_dotenv(dotenv_path=laravel_env, override=False)
+
+    api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    if not api_key:
+        print("Gemini commentary skipped: GEMINI_API_KEY is not configured.")
+        return None
     
     # Build list of top drivers for prompt
     feature_labels = {
@@ -359,60 +456,17 @@ Penting: Tulis secara profesional, padat, tanpa basa-basi pembuka/penutup, dan l
         response = requests.post(url, headers=headers, json=payload, timeout=30)
         if response.status_code == 200:
             res_json = response.json()
-            commentary = res_json["candidates"][0]["content"]["parts"][0]["text"].strip()
-            return commentary
+            candidates = res_json.get("candidates") or []
+            if candidates and candidates[0].get("content", {}).get("parts"):
+                return candidates[0]["content"]["parts"][0]["text"].strip()
+            print("Gemini API returned empty candidates payload.")
+            return None
         else:
-            print("Gemini API Error Response:", response.text)
-            return f"Gagal menghasilkan komentar otomatis dari AI (Status Code: {response.status_code})."
+            print(f"Gemini API Error (HTTP {response.status_code}): {response.text[:300]}")
+            return None
     except Exception as e:
-        print("Exception during Gemini Commentary generation:", e)
-        return f"Terjadi kesalahan koneksi saat menghubungi AI Gemini: {str(e)}"
-
-@app.on_event("startup")
-def load_all_models():
-    global model_b, model_a, explainer_b, explainer_a, imputer_anomaly, scaler_anomaly, model_iso_05
-    global m_min, m_max, a_min, a_max, sentiment_min, sentiment_max, risk_words_min, risk_words_max, readability_min, readability_max, rev_growth_p95
-    
-    # Load XGBoost Model B (80% split)
-    if os.path.exists(MODEL_B_PATH):
-        try:
-            model_b = joblib.load(MODEL_B_PATH)
-            explainer_b = shap.TreeExplainer(model_b)
-            print("XGBoost Model B (80%) loaded.")
-        except Exception as e:
-            print(f"Error loading Model B: {e}")
-            
-    # Load XGBoost Model A (70% split)
-    if os.path.exists(MODEL_A_PATH):
-        try:
-            model_a = joblib.load(MODEL_A_PATH)
-            explainer_a = shap.TreeExplainer(model_a)
-            print("XGBoost Model A (70%) loaded.")
-        except Exception as e:
-            print(f"Error loading Model A: {e}")
-            
-    # Load Anomaly detection components
-    try:
-        imputer_anomaly = joblib.load(os.path.join(CURRENT_DIR, "imputer_anomaly.joblib"))
-        scaler_anomaly = joblib.load(os.path.join(CURRENT_DIR, "scaler_anomaly.joblib"))
-        model_iso_05 = joblib.load(os.path.join(CURRENT_DIR, "model_iso_05.joblib"))
-        print("Anomaly models loaded.")
-    except Exception as e:
-        print(f"Error loading Anomaly models: {e}")
-
-    # Load Reference dataset limits
-    if os.path.exists(DATASET_PATH):
-        try:
-            df_ref = pd.read_excel(DATASET_PATH)
-            m_min, m_max = float(df_ref['m_score'].min()), float(df_ref['m_score'].max())
-            a_min, a_max = float(df_ref['anomaly_score_05'].min()), float(df_ref['anomaly_score_05'].max())
-            sentiment_min, sentiment_max = float(df_ref['sentiment'].min()), float(df_ref['sentiment'].max())
-            risk_words_min, risk_words_max = float(df_ref['risk_words'].min()), float(df_ref['risk_words'].max())
-            readability_min, readability_max = float(df_ref['readability'].min()), float(df_ref['readability'].max())
-            rev_growth_p95 = float(df_ref['revenue_growth'].quantile(0.95))
-            print("Reference dataset scaling limits initialized.")
-        except Exception as e:
-            print(f"Error reading dataset reference limits: {e}")
+        print(f"Exception during Gemini Commentary generation: {e}")
+        return None
 
 @app.get("/")
 def read_root():
@@ -427,13 +481,13 @@ def read_root():
 def predict(payload: PredictPayload):
     global model_b, model_a, explainer_b, explainer_a
     if model_b is None or model_a is None:
-        raise HTTPException(status_code=553, detail="Models are not fully loaded on server.")
+        raise HTTPException(status_code=503, detail="Models are not fully loaded on server.")
         
     try:
-        # Convert payload to dataframe, excluding metadata
-        payload_dict = payload.dict()
-        xgb_data = {k: v for k, v in payload_dict.items() if k not in ["nama_perusahaan", "kode", "year", "sektor"]}
-        xgb_input = pd.DataFrame([xgb_data])
+        # Convert payload to dataframe, excluding metadata, and enforce exact feature order
+        payload_dict = payload.model_dump()
+        xgb_data = {k: payload_dict[k] for k in features}
+        xgb_input = pd.DataFrame([xgb_data])[features]
         
         # Model B (t2) predictions
         prob_b = float(model_b.predict_proba(xgb_input)[0, 1])
@@ -461,6 +515,16 @@ def predict(payload: PredictPayload):
         }).sort_values("abs_shap", ascending=False)
         top_drivers_a = local_df_a.head(5).to_dict(orient="records")
 
+        scaled = compute_scaled_scores(
+            sentiment=payload.sentiment,
+            risk_words=payload.risk_words,
+            readability=payload.readability,
+        )
+        scores = {
+            "anomaly_score_05": payload.anomaly_score_05,
+            **scaled,
+        }
+
         # Generate AI commentary if requested
         ai_commentary = None
         if payload.nama_perusahaan:
@@ -483,24 +547,6 @@ def predict(payload: PredictPayload):
                 "cfo_quality_flag": "Low Quality" if (payload.cfo_to_net_income <= 0) else "Normal"
             }
             
-            s_min = sentiment_min if 'sentiment_min' in globals() else -0.5
-            s_max = sentiment_max if 'sentiment_max' in globals() else 0.5
-            rw_min = risk_words_min if 'risk_words_min' in globals() else 0.0
-            rw_max = risk_words_max if 'risk_words_max' in globals() else 100.0
-            r_min = readability_min if 'readability_min' in globals() else 20.0
-            r_max = readability_max if 'readability_max' in globals() else 80.0
-            
-            sentiment_scaled = float((s_max - payload.sentiment) / (s_max - s_min) * 100) if (s_max - s_min) > 0 else 0.0
-            risk_words_scaled = float((payload.risk_words - rw_min) / (rw_max - rw_min) * 100) if (rw_max - rw_min) > 0 else 0.0
-            readability_scaled = float((payload.readability - r_min) / (r_max - r_min) * 100) if (r_max - r_min) > 0 else 0.0
-            
-            scores = {
-                "anomaly_score_05": payload.anomaly_score_05,
-                "sentiment_scaled": sentiment_scaled,
-                "risk_words_scaled": risk_words_scaled,
-                "readability_scaled": readability_scaled
-            }
-            
             ai_commentary = generate_gemini_commentary(
                 nama_perusahaan=payload.nama_perusahaan,
                 kode=payload.kode,
@@ -519,6 +565,7 @@ def predict(payload: PredictPayload):
             "fraud_prediction": pred_b,
             "top_drivers": top_drivers_b,
             "ai_commentary": ai_commentary,
+            "scores": scores,
             "model_b": {
                 "fraud_probability": prob_b,
                 "fraud_prediction": pred_b,
@@ -532,7 +579,48 @@ def predict(payload: PredictPayload):
         }
         
     except Exception as e:
-        raise HTTPException(status_code=550, detail=f"Prediction error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Prediction error: {str(e)}")
+
+
+@app.post("/predict-batch")
+def predict_batch(payloads: List[PredictPayload]):
+    """Vectorized batch prediction endpoint for fast bulk alert syncing without LLM calls."""
+    global model_b, model_a
+    if model_b is None or model_a is None:
+        raise HTTPException(status_code=503, detail="Models are not fully loaded on server.")
+    if not payloads:
+        return {"success": True, "results": []}
+
+    try:
+        rows = [{k: getattr(p, k) for k in features} for p in payloads]
+        X = pd.DataFrame(rows)[features]
+        probs_b = model_b.predict_proba(X)[:, 1]
+        preds_b = model_b.predict(X)
+        probs_a = model_a.predict_proba(X)[:, 1]
+        preds_a = model_a.predict(X)
+
+        results = []
+        for idx, p in enumerate(payloads):
+            scaled = compute_scaled_scores(p.sentiment, p.risk_words, p.readability)
+            results.append({
+                "kode": p.kode,
+                "year": p.year,
+                "model_b": {
+                    "fraud_probability": float(probs_b[idx]),
+                    "fraud_prediction": int(preds_b[idx]),
+                },
+                "model_a": {
+                    "fraud_probability": float(probs_a[idx]),
+                    "fraud_prediction": int(preds_a[idx]),
+                },
+                "scores": {
+                    "anomaly_score_05": p.anomaly_score_05,
+                    **scaled,
+                },
+            })
+        return {"success": True, "results": results}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Batch prediction error: {str(e)}")
 
 @app.post("/upload-predict")
 async def upload_predict(
@@ -617,42 +705,42 @@ async def upload_predict(
                 
         # 3. Calculate Beneish Indices
         # DSRI
-        ratio_rec_t = safe_divide(rec, rev)
-        ratio_rec_lag = safe_divide(receivables_lag, revenue_lag)
-        dsri = safe_divide(ratio_rec_t, ratio_rec_lag)
+        ratio_rec_t = safe_divide(rec, rev, 1.0)
+        ratio_rec_lag = safe_divide(receivables_lag, revenue_lag, 1.0)
+        dsri = safe_divide(ratio_rec_t, ratio_rec_lag, 1.0)
         
         # GMI
-        ratio_gp_t = safe_divide(gp, rev)
-        ratio_gp_lag = safe_divide(gross_profit_lag, revenue_lag)
-        gmi = safe_divide(ratio_gp_lag, ratio_gp_t)
+        ratio_gp_t = safe_divide(gp, rev, 1.0)
+        ratio_gp_lag = safe_divide(gross_profit_lag, revenue_lag, 1.0)
+        gmi = safe_divide(ratio_gp_lag, ratio_gp_t, 1.0)
         
         # AQI
-        ratio_aq_t = 1.0 - safe_divide(ca + ppe, ta)
-        ratio_aq_lag = 1.0 - safe_divide(current_assets_lag + ppe_lag, total_assets_lag)
-        aqi = safe_divide(ratio_aq_t, ratio_aq_lag)
+        ratio_aq_t = 1.0 - safe_divide(ca + ppe, ta, 1.0)
+        ratio_aq_lag = 1.0 - safe_divide(current_assets_lag + ppe_lag, total_assets_lag, 1.0)
+        aqi = safe_divide(ratio_aq_t, ratio_aq_lag, 1.0)
         
         # SGI
-        sgi = safe_divide(rev, revenue_lag)
+        sgi = safe_divide(rev, revenue_lag, 1.0)
         
         # LVGI
-        ratio_lv_t = safe_divide(tl, ta)
-        ratio_lv_lag = safe_divide(total_liabilities_lag, total_assets_lag)
-        lvgi = safe_divide(ratio_lv_t, ratio_lv_lag)
+        ratio_lv_t = safe_divide(tl, ta, 1.0)
+        ratio_lv_lag = safe_divide(total_liabilities_lag, total_assets_lag, 1.0)
+        lvgi = safe_divide(ratio_lv_t, ratio_lv_lag, 1.0)
         
         # DEPI
-        dep_rate_t = safe_divide(abs(dep), abs(ppe) + abs(dep))
-        dep_rate_lag = safe_divide(abs(depreciation_lag), abs(ppe_lag) + abs(depreciation_lag))
-        depi = safe_divide(dep_rate_lag, dep_rate_t)
+        dep_rate_t = safe_divide(abs(dep), abs(ppe) + abs(dep), 0.0)
+        dep_rate_lag = safe_divide(abs(depreciation_lag), abs(ppe_lag) + abs(depreciation_lag), 0.0)
+        depi = safe_divide(dep_rate_lag, dep_rate_t, 1.0)
         
         # SGAI
         sga_t = abs(se) + abs(gae)
         sga_lag = abs(selling_expense_lag) + abs(ga_expense_lag)
-        ratio_sga_t = safe_divide(sga_t, rev)
-        ratio_sga_lag = safe_divide(sga_lag, revenue_lag)
-        sgai = safe_divide(ratio_sga_t, ratio_sga_lag)
+        ratio_sga_t = safe_divide(sga_t, rev, 0.0)
+        ratio_sga_lag = safe_divide(sga_lag, revenue_lag, 0.0)
+        sgai = safe_divide(ratio_sga_t, ratio_sga_lag, 1.0)
         
         # TATA
-        tata = safe_divide(ni - cfo, ta)
+        tata = safe_divide(ni - cfo, ta, 0.0)
         # Clip TATA
         tata = max(-1.0, min(1.0, tata))
         
@@ -679,10 +767,10 @@ async def upload_predict(
         fraud_flag = "High Risk" if m_score > -1.78 else "Low Risk"
         
         # 5. Calculate growth rate and CFO Quality
-        revenue_growth = safe_divide(rev - revenue_lag, revenue_lag)
-        asset_growth = safe_divide(ta - total_assets_lag, total_assets_lag)
-        net_income_growth_assets = safe_divide(ni - net_income_lag, total_assets_lag)
-        cfo_to_net_income = safe_divide(cfo, ni)
+        revenue_growth = safe_divide(rev - revenue_lag, revenue_lag, 0.0)
+        asset_growth = safe_divide(ta - total_assets_lag, total_assets_lag, 0.0)
+        net_income_growth_assets = safe_divide(ni - net_income_lag, total_assets_lag, 0.0)
+        cfo_to_net_income = safe_divide(cfo, ni, 0.0)
         
         # Winsorize / clip growth based on standard bounds
         revenue_growth = max(-2.0, min(5.0, revenue_growth))
@@ -717,15 +805,10 @@ async def upload_predict(
         
         # Scaling narrative metrics
         if has_narrative:
-            sentiment_scaled = float((sentiment_max - sentiment) / (sentiment_max - sentiment_min) * 100)
-            sentiment_scaled = max(0.0, min(100.0, sentiment_scaled))
-            
-            risk_words_scaled = float((risk_words - risk_words_min) / (risk_words_max - risk_words_min) * 100)
-            risk_words_scaled = max(0.0, min(100.0, risk_words_scaled))
-            
-            readability_scaled = float((readability - readability_min) / (readability_max - readability_min) * 100)
-            readability_scaled = max(0.0, min(100.0, readability_scaled))
-            
+            scaled_nar = compute_scaled_scores(sentiment, risk_words, readability)
+            sentiment_scaled = scaled_nar["sentiment_scaled"]
+            risk_words_scaled = scaled_nar["risk_words_scaled"]
+            readability_scaled = scaled_nar["readability_scaled"]
             narrative_risk_score = 0.40 * sentiment_scaled + 0.30 * risk_words_scaled + 0.30 * readability_scaled
         else:
             sentiment_scaled = 0.0
@@ -747,7 +830,7 @@ async def upload_predict(
         # 8. Weak Labeling Rules
         rule1 = 1 if m_score > -2.22 else 0
         rule2 = 1 if anomaly_label_05 == -1 else 0
-        rule3 = 1 if (has_narrative and narrative_risk_score > 60) else 0
+        rule3 = 1 if (has_narrative and narrative_risk_score > narrative_risk_p95) else 0
         rule4 = 1 if cfo_quality_flag == "Low Quality" else 0
         rule5 = 1 if revenue_growth > rev_growth_p95 else 0
         
@@ -773,7 +856,7 @@ async def upload_predict(
             "readability": readability,
             "text_length": text_length,
             "anomaly_score_05": anomaly_score_05
-        }])
+        }])[features]
         
         # Model B
         prob_b = float(model_b.predict_proba(xgb_input)[0, 1])

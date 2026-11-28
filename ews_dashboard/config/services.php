@@ -35,4 +35,14 @@ return [
         ],
     ],
 
+    'fastapi' => [
+        'url' => env('FASTAPI_API_URL', 'http://host.docker.internal:8000'),
+    ],
+
+    'ews' => [
+        'anomaly_threshold' => (float) env('EWS_ANOMALY_THRESHOLD', 0.509),
+        'narrative_p95' => (float) env('EWS_NARRATIVE_P95', 34.80),
+        'revenue_growth_p95' => (float) env('EWS_REVENUE_GROWTH_P95', 0.8612),
+    ],
+
 ];

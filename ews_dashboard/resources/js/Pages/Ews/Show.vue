@@ -27,6 +27,7 @@ const activeShapModel = ref('B');
 // Helper to determine badge colors
 const getRiskStatusClass = (status) => {
     switch (status) {
+        case 'Critical':
         case 'High':
             return 'bg-rose-500/10 text-rose-600 border-rose-200 dark:bg-rose-900/30 dark:text-rose-400 dark:border-rose-900/50';
         case 'Medium':
@@ -115,15 +116,16 @@ const formatDouble = (num, decimals = 4) => {
                         <!-- Combined Score Visual slider bar -->
                         <div class="mt-4">
                             <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-3 overflow-hidden relative">
-                                <div class="absolute inset-y-0 left-0 bg-emerald-500" style="width: 35%"></div>
-                                <div class="absolute inset-y-0 left-[35%] bg-amber-500" style="width: 25%"></div>
-                                <div class="absolute inset-y-0 left-[60%] bg-rose-500" style="width: 40%"></div>
-                                <div class="absolute top-0 bottom-0 w-1 bg-slate-900 dark:bg-white ring-2 ring-indigo-500 h-full rounded transition-all duration-500" :style="`left: ${record.combined_fraud_score}%`"></div>
+                                <div class="absolute inset-y-0 left-0 bg-emerald-500" style="width: 30%"></div>
+                                <div class="absolute inset-y-0 left-[30%] bg-amber-500" style="width: 30%"></div>
+                                <div class="absolute inset-y-0 left-[60%] bg-rose-500" style="width: 20%"></div>
+                                <div class="absolute inset-y-0 left-[80%] bg-rose-700" style="width: 20%"></div>
+                                <div class="absolute top-0 bottom-0 w-1 bg-slate-900 dark:bg-white ring-2 ring-indigo-500 h-full rounded transition-all duration-500" :style="`left: ${Math.max(0, Math.min(99, record.combined_fraud_score || 0))}%`"></div>
                             </div>
                             <div class="flex justify-between text-[9px] text-slate-400 mt-1.5 font-bold">
-                                <span>LOW (0-35)</span>
-                                <span>MEDIUM (35-60)</span>
-                                <span>HIGH (60-100)</span>
+                                <span>LOW (0-30)</span>
+                                <span>MEDIUM (30-60)</span>
+                                <span>HIGH (60-80) / CRIT (80+)</span>
                             </div>
                         </div>
                     </div>
@@ -264,7 +266,7 @@ const formatDouble = (num, decimals = 4) => {
                                     <!-- DSRI -->
                                     <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700/30 rounded-xl">
                                         <span class="text-[9px] font-bold text-slate-400 block uppercase">DSRI (Receivables)</span>
-                                        <span :class="`text-base font-mono font-bold mt-1 block ${record.dsri > 1.2 ? 'text-rose-500' : 'text-slate-850 dark:text-slate-100'}`">
+                                        <span :class="`text-base font-mono font-bold mt-1 block ${record.dsri > 1.2 ? 'text-rose-500' : 'text-slate-800 dark:text-slate-100'}`">
                                             {{ formatDouble(record.dsri) }}
                                         </span>
                                     </div>
@@ -445,7 +447,7 @@ const formatDouble = (num, decimals = 4) => {
                                         <div class="mt-3">
                                             <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full relative">
                                                 <div class="absolute inset-y-0 left-1/2 w-0.5 bg-slate-400"></div>
-                                                <div class="absolute w-2.5 h-2.5 bg-indigo-500 rounded-full top-1/2 transform -translate-y-1/2" :style="`left: ${((record.sentiment + 1) / 2) * 100}%`"></div>
+                                                <div class="absolute w-2.5 h-2.5 bg-indigo-500 rounded-full top-1/2 transform -translate-y-1/2" :style="`left: ${Math.max(0, Math.min(100, (((record.sentiment ?? 0) + 1) / 2) * 100))}%`"></div>
                                             </div>
                                             <div class="flex justify-between text-[8px] text-slate-400 mt-1">
                                                 <span>Negative (-1)</span>
@@ -673,12 +675,12 @@ const formatDouble = (num, decimals = 4) => {
                             <div>
                                 <h4 class="text-base font-bold text-slate-800 dark:text-slate-100">AI Executive Commentary</h4>
                                 <p class="text-xs text-slate-500 mt-1">
-                                     Narasi otomatis yang dihasilkan oleh Google Gemini 1.5 Pro berdasarkan metrik kuantitatif dan analisis teks.
+                                     Narasi otomatis yang dihasilkan oleh Google Gemini 2.5 Flash berdasarkan metrik kuantitatif dan analisis teks.
                                 </p>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-indigo-50 text-indigo-600 border border-indigo-100 dark:bg-indigo-950/30 dark:text-indigo-400 dark:border-indigo-900/35">
-                                    Gemini 1.5 Pro
+                                    Gemini 2.5 Flash
                                 </span>
                             </div>
                         </div>
