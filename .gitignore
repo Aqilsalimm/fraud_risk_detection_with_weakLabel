@@ -3,6 +3,7 @@
 
 # Exclude text files (checkpoints, processed logs, index lists)
 *.txt
+!mac_installer/requirements-mac.txt
 
 # Exclude Joblib machine learning models
 *.joblib
