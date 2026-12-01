@@ -30,21 +30,34 @@ class DatabaseSeeder extends Seeder
         $sqlPath = database_path('seeders/ews_data.sql');
         if (file_exists($sqlPath)) {
             $this->command->info("Loading EWS data from SQL file...");
-            DB::unprepared(file_get_contents($sqlPath));
+            $driver = DB::getDriverName();
+            $sql = file_get_contents($sqlPath);
+
+            if ($driver === 'sqlite') {
+                $sql = preg_replace('/TRUNCATE\s+TABLE\s+`?ews_records`?\s*;/i', 'DELETE FROM ews_records;', $sql);
+                $sql = str_replace('NOW()', 'CURRENT_TIMESTAMP', $sql);
+                DB::transaction(function () use ($sql) {
+                    DB::unprepared($sql);
+                });
+            } else {
+                DB::unprepared($sql);
+            }
             $this->command->info("EWS data successfully seeded!");
 
             $alertsJson = database_path('seeders/precalculated_final_alerts.json');
             if (file_exists($alertsJson)) {
                 $this->command->info("Applying precalculated final_alert & scaled narrative scores...");
                 $items = json_decode(file_get_contents($alertsJson), true) ?? [];
-                foreach ($items as $item) {
-                    if (!empty($item['kode']) && !empty($item['tahun']) && !empty($item['final_alert'])) {
-                        DB::table('ews_records')
-                            ->where('kode', $item['kode'])
-                            ->where('tahun', $item['tahun'])
-                            ->update(['final_alert' => $item['final_alert']]);
+                DB::transaction(function () use ($items) {
+                    foreach ($items as $item) {
+                        if (!empty($item['kode']) && !empty($item['tahun']) && !empty($item['final_alert'])) {
+                            DB::table('ews_records')
+                                ->where('kode', $item['kode'])
+                                ->where('tahun', $item['tahun'])
+                                ->update(['final_alert' => $item['final_alert']]);
+                        }
                     }
-                }
+                });
                 // Fill scaled narrative scores for seeded rows
                 $sMin = (float) (DB::table('ews_records')->min('sentiment') ?? -1.0);
                 $sMax = (float) (DB::table('ews_records')->max('sentiment') ?? 1.0);
@@ -56,13 +69,16 @@ class DatabaseSeeder extends Seeder
                 $rwSpan = max(1e-9, $rwMax - $rwMin);
                 $rSpan = max(1e-9, $rMax - $rMin);
 
+                $fnMin = $driver === 'sqlite' ? 'MIN' : 'LEAST';
+                $fnMax = $driver === 'sqlite' ? 'MAX' : 'GREATEST';
+
                 DB::statement("
                     UPDATE ews_records
                     SET
                         final_alert = COALESCE(final_alert, CASE WHEN COALESCE(weak_score, 0) >= 4 THEN 'High' ELSE combined_fraud_status END),
-                        sentiment_scaled = LEAST(100, GREATEST(0, ((? - COALESCE(sentiment, 0)) / ?) * 100)),
-                        risk_words_scaled = LEAST(100, GREATEST(0, ((COALESCE(risk_words, 0) - ?) / ?) * 100)),
-                        readability_scaled = LEAST(100, GREATEST(0, ((COALESCE(readability, 0) - ?) / ?) * 100))
+                        sentiment_scaled = {$fnMin}(100, {$fnMax}(0, ((? - COALESCE(sentiment, 0)) / ?) * 100)),
+                        risk_words_scaled = {$fnMin}(100, {$fnMax}(0, ((COALESCE(risk_words, 0) - ?) / ?) * 100)),
+                        readability_scaled = {$fnMin}(100, {$fnMax}(0, ((COALESCE(readability, 0) - ?) / ?) * 100))
                 ", [$sMax, $sSpan, $rwMin, $rwSpan, $rMin, $rSpan]);
             }
         } else {

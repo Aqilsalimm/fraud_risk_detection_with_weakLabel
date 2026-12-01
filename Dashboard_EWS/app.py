@@ -1,5 +1,6 @@
 import os
 import joblib
+import sqlite3
 import pandas as pd
 import numpy as np
 import shap
@@ -21,10 +22,12 @@ try:
     import pytesseract
     from PIL import Image
     import io
-    # Try common Tesseract paths for local Windows
+    # Try common Tesseract paths for local Windows & macOS (Apple Silicon / Intel)
     tess_paths = [
         r"C:\Program Files\Tesseract-OCR\tesseract.exe",
-        r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"
+        r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
+        "/opt/homebrew/bin/tesseract",
+        "/usr/local/bin/tesseract",
     ]
     for p in tess_paths:
         if os.path.exists(p):
@@ -101,10 +104,29 @@ def load_all_models():
     except Exception as e:
         print(f"Error loading Anomaly models: {e}")
 
-    # Load Reference dataset limits
+    # Load Reference dataset limits (Excel first, SQLite fallback for portable installs)
+    df_ref = None
     if os.path.exists(DATASET_PATH):
         try:
             df_ref = pd.read_excel(DATASET_PATH)
+        except Exception as e:
+            print(f"Error reading Excel reference limits: {e}")
+    else:
+        sqlite_path = os.path.abspath(
+            os.path.join(CURRENT_DIR, "..", "ews_dashboard", "database", "database.sqlite")
+        )
+        if os.path.exists(sqlite_path):
+            try:
+                with sqlite3.connect(sqlite_path) as conn:
+                    df_ref = pd.read_sql_query(
+                        "SELECT m_score, anomaly_score_05, sentiment, risk_words, readability, revenue_growth, narrative_risk_score FROM ews_records",
+                        conn,
+                    )
+            except Exception as e:
+                print(f"Error reading SQLite reference limits: {e}")
+
+    if df_ref is not None and not df_ref.empty:
+        try:
             m_min, m_max = float(df_ref['m_score'].min()), float(df_ref['m_score'].max())
             a_min, a_max = float(df_ref['anomaly_score_05'].min()), float(df_ref['anomaly_score_05'].max())
             sentiment_min, sentiment_max = float(df_ref['sentiment'].min()), float(df_ref['sentiment'].max())
@@ -114,7 +136,7 @@ def load_all_models():
             narrative_risk_p95 = float(df_ref['narrative_risk_score'].quantile(0.95))
             print("Reference dataset scaling limits initialized.")
         except Exception as e:
-            print(f"Error reading dataset reference limits: {e}")
+            print(f"Error computing dataset reference limits: {e}")
 
 
 @asynccontextmanager
