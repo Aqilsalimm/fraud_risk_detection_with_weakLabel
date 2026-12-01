@@ -9,6 +9,7 @@ const props = defineProps({
     rulesStatus: Array,
     mlApiAvailable: Boolean,
     aiCommentary: String,
+    aiCommentaryError: String,
     
     // Model B
     mlModelBProbability: Number,
@@ -23,6 +24,7 @@ const props = defineProps({
 
 const activeTab = ref('financial');
 const activeShapModel = ref('B');
+const reloadPage = () => window.location.reload();
 
 // Helper to determine badge colors
 const getRiskStatusClass = (status) => {
@@ -675,12 +677,12 @@ const formatDouble = (num, decimals = 4) => {
                             <div>
                                 <h4 class="text-base font-bold text-slate-800 dark:text-slate-100">AI Executive Commentary</h4>
                                 <p class="text-xs text-slate-500 mt-1">
-                                     Narasi otomatis yang dihasilkan oleh Google Gemini 2.5 Flash berdasarkan metrik kuantitatif dan analisis teks.
+                                     Narasi otomatis yang dihasilkan oleh Google Gemini 3.5 Flash-Lite berdasarkan metrik kuantitatif dan analisis teks.
                                 </p>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-indigo-50 text-indigo-600 border border-indigo-100 dark:bg-indigo-950/30 dark:text-indigo-400 dark:border-indigo-900/35">
-                                    Gemini 2.5 Flash
+                                    Gemini 3.5 Flash-Lite
                                 </span>
                             </div>
                         </div>
@@ -705,10 +707,20 @@ const formatDouble = (num, decimals = 4) => {
                                         <div class="whitespace-pre-wrap select-all selection:bg-indigo-100 dark:selection:bg-indigo-950">{{ aiCommentary }}</div>
                                     </div>
                                     
-                                    <div v-else class="p-8 text-center text-slate-500 dark:text-slate-400">
-                                        <svg class="w-12 h-12 text-slate-400 dark:text-slate-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                    <div v-else class="p-8 text-center text-slate-500 dark:text-slate-400 space-y-3">
+                                        <svg class="w-12 h-12 text-slate-400 dark:text-slate-600 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                                         <span class="text-sm font-bold block">AI Commentary Belum Dihasilkan</span>
-                                        <span class="text-xs mt-1 block">Silakan periksa koneksi ke server FastAPI dan lakukan refresh untuk menghasilkan.</span>
+                                        <p v-if="aiCommentaryError" class="max-w-lg mx-auto text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl px-4 py-2.5">
+                                            {{ aiCommentaryError }}
+                                        </p>
+                                        <span v-else class="text-xs block">Silakan periksa koneksi ke server FastAPI dan lakukan refresh untuk menghasilkan.</span>
+                                        <button
+                                            type="button"
+                                            @click="reloadPage"
+                                            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm"
+                                        >
+                                            Muat Ulang untuk Generate AI Commentary
+                                        </button>
                                     </div>
                                 </div>
                             </div>

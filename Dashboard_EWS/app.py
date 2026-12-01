@@ -380,7 +380,7 @@ class PredictPayload(BaseModel):
     year: Optional[int] = None
     sektor: Optional[str] = None
 
-def generate_gemini_commentary(
+def generate_gemini_commentary_with_error(
     nama_perusahaan: str,
     kode: str,
     year: int,
@@ -389,7 +389,7 @@ def generate_gemini_commentary(
     scores: dict,
     model_b: dict,
     model_a: dict
-) -> Optional[str]:
+) -> tuple[Optional[str], Optional[str]]:
     this_path = Path(__file__).resolve().parent
     local_env = this_path / '.env'
     laravel_env = this_path.parent / 'ews_dashboard' / '.env'
@@ -405,7 +405,7 @@ def generate_gemini_commentary(
     api_key = _read_env_setting("GEMINI_API_KEY")
     if not api_key:
         print("Gemini commentary skipped: GEMINI_API_KEY is not configured.", flush=True)
-        return None
+        return None, "GEMINI_API_KEY belum diisi di file .env"
     
     # Build list of top drivers for prompt
     feature_labels = {
@@ -484,14 +484,16 @@ Penting: Tulis secara profesional, padat, tanpa basa-basi pembuka/penutup, dan l
         }
     }
 
-    deadline = time.monotonic() + 24.0
+    deadline = time.monotonic() + 35.0
+    last_error = None
     for model_name in candidate_models:
         remaining = deadline - time.monotonic()
         if remaining <= 1.0:
+            last_error = last_error or "Permintaan Gemini API melebihi batas waktu (timeout)."
             break
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
         try:
-            response = requests.post(url, headers=headers, json=payload, timeout=min(15, max(1, int(remaining))))
+            response = requests.post(url, headers=headers, json=payload, timeout=min(20, max(1, int(remaining))))
             if response.status_code == 200:
                 res_json = response.json()
                 candidates = res_json.get("candidates") or []
@@ -502,17 +504,47 @@ Penting: Tulis secara profesional, padat, tanpa basa-basi pembuka/penutup, dan l
                 commentary = "\n".join(tp.strip() for tp in text_parts if tp and tp.strip()).strip()
                 if commentary:
                     print(f"Gemini commentary generated via {model_name}.", flush=True)
-                    return commentary
+                    return commentary, None
                 print(f"Gemini API [{model_name}] returned empty candidates payload.", flush=True)
+                last_error = f"Gemini API [{model_name}] mengembalikan respons kosong."
             else:
                 err_snippet = response.text[:300]
                 print(f"Gemini API Error [{model_name}] (HTTP {response.status_code}): {err_snippet}", flush=True)
                 if response.status_code in (400, 403) and "API_KEY_INVALID" in response.text:
+                    last_error = "GEMINI_API_KEY tidak valid (HTTP 400 API_KEY_INVALID). Periksa kembali key di .env."
                     break
+                if response.status_code == 429:
+                    last_error = "Kuota free tier Gemini API habis / rate limit (HTTP 429). Coba lagi beberapa saat."
+                else:
+                    last_error = f"Gemini API [{model_name}] gagal (HTTP {response.status_code})."
         except Exception as e:
             print(f"Exception during Gemini Commentary [{model_name}]: {e}", flush=True)
+            last_error = f"Gagal menghubungi Gemini API [{model_name}] ({type(e).__name__})."
 
-    return None
+    return None, (last_error or "Gemini API tidak mengembalikan komentar.")
+
+
+def generate_gemini_commentary(
+    nama_perusahaan: str,
+    kode: str,
+    year: int,
+    sektor: str,
+    metrics: dict,
+    scores: dict,
+    model_b: dict,
+    model_a: dict
+) -> Optional[str]:
+    commentary, _ = generate_gemini_commentary_with_error(
+        nama_perusahaan=nama_perusahaan,
+        kode=kode,
+        year=year,
+        sektor=sektor,
+        metrics=metrics,
+        scores=scores,
+        model_b=model_b,
+        model_a=model_a,
+    )
+    return commentary
 
 @app.get("/")
 def read_root():
@@ -573,7 +605,8 @@ def predict(payload: PredictPayload):
 
         # Generate AI commentary if requested
         ai_commentary = None
-        if payload.nama_perusahaan:
+        ai_commentary_error = None
+        if payload.nama_perusahaan or payload.kode:
             m_score = (
                 -4.84
                 + 0.920 * payload.dsri
@@ -593,8 +626,8 @@ def predict(payload: PredictPayload):
                 "cfo_quality_flag": "Low Quality" if (payload.cfo_to_net_income <= 0) else "Normal"
             }
             
-            ai_commentary = generate_gemini_commentary(
-                nama_perusahaan=payload.nama_perusahaan,
+            ai_commentary, ai_commentary_error = generate_gemini_commentary_with_error(
+                nama_perusahaan=payload.nama_perusahaan or payload.kode or "Emiten",
                 kode=payload.kode,
                 year=payload.year,
                 sektor=payload.sektor,
@@ -611,6 +644,7 @@ def predict(payload: PredictPayload):
             "fraud_prediction": pred_b,
             "top_drivers": top_drivers_b,
             "ai_commentary": ai_commentary,
+            "ai_commentary_error": ai_commentary_error,
             "scores": scores,
             "model_b": {
                 "fraud_probability": prob_b,
@@ -950,7 +984,7 @@ async def upload_predict(
             "risk_words_scaled": risk_words_scaled,
             "readability_scaled": readability_scaled
         }
-        ai_commentary = generate_gemini_commentary(
+        ai_commentary, ai_commentary_error = generate_gemini_commentary_with_error(
             nama_perusahaan=nama_perusahaan,
             kode=kode,
             year=year,
@@ -964,6 +998,7 @@ async def upload_predict(
         return {
             "success": True,
             "ai_commentary": ai_commentary,
+            "ai_commentary_error": ai_commentary_error,
             "kode": kode,
             "year": year,
             "sektor": sektor,

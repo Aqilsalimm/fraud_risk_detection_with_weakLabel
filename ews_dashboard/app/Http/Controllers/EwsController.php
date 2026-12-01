@@ -256,6 +256,7 @@ class EwsController extends Controller
 
         $fastapiUrl = rtrim(config('services.fastapi.url', 'http://host.docker.internal:8000'), '/');
         $mlApiAvailable = false;
+        $aiCommentaryError = null;
 
         $mlModelBProbability = null;
         $mlModelBPrediction = null;
@@ -266,7 +267,7 @@ class EwsController extends Controller
         $featuresImpactA = [];
 
         try {
-            $timeout = $hasCachedCommentary ? 5 : 30;
+            $timeout = $hasCachedCommentary ? 5 : 45;
             $response = Http::timeout($timeout)->post($fastapiUrl . '/predict', $payload);
             if ($response->successful()) {
                 $data = $response->json();
@@ -276,6 +277,8 @@ class EwsController extends Controller
                 if (!$hasCachedCommentary && $this->isValidAiCommentary($data['ai_commentary'] ?? null)) {
                     $record->ai_commentary = $data['ai_commentary'];
                     $dbUpdates['ai_commentary'] = $data['ai_commentary'];
+                } elseif (!$hasCachedCommentary) {
+                    $aiCommentaryError = $data['ai_commentary_error'] ?? 'Gemini API tidak mengembalikan komentar.';
                 }
 
                 if (isset($data['scores'])) {
@@ -349,9 +352,17 @@ class EwsController extends Controller
                         ];
                     }
                 }
+            } else {
+                \Log::warning("FastAPI Prediction Server returned HTTP " . $response->status());
+                if (!$hasCachedCommentary) {
+                    $aiCommentaryError = "Server FastAPI mengembalikan HTTP " . $response->status() . ".";
+                }
             }
         } catch (\Exception $e) {
             \Log::warning("FastAPI Prediction Server connection failed: " . $e->getMessage());
+            if (!$hasCachedCommentary) {
+                $aiCommentaryError = "Server FastAPI ({$fastapiUrl}) tidak dapat dihubungi. Pastikan FastAPI berjalan di port 8000.";
+            }
         }
 
         if (!$mlApiAvailable) {
@@ -423,6 +434,7 @@ class EwsController extends Controller
 
         return [
             'mlApiAvailable' => $mlApiAvailable,
+            'aiCommentaryError' => $aiCommentaryError,
             'mlModelBProbability' => $mlModelBProbability,
             'mlModelBPrediction' => $mlModelBPrediction,
             'featuresImpactB' => $featuresImpactB,
