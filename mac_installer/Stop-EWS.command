@@ -31,6 +31,11 @@ stop_port_fallback() {
         pids="$(lsof -ti tcp:"$port" 2>/dev/null || true)"
         if [[ -n "$pids" ]]; then
             echo "$pids" | xargs kill >/dev/null 2>&1 || true
+            sleep 0.5
+            pids="$(lsof -ti tcp:"$port" 2>/dev/null || true)"
+            if [[ -n "$pids" ]]; then
+                echo "$pids" | xargs kill -9 >/dev/null 2>&1 || true
+            fi
         fi
     fi
 }

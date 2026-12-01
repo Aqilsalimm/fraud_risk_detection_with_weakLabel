@@ -54,17 +54,18 @@ echo "[1/3] Menyalakan FastAPI ML Server (port 8000)..."
 (
     cd "$ML_DIR"
     nohup "$VENV_PY" -m uvicorn app:app --host 127.0.0.1 --port 8000 \
-        > "$LOG_DIR/fastapi.log" 2>&1 &
+        </dev/null > "$LOG_DIR/fastapi.log" 2>&1 &
     echo $! > "$PID_DIR/fastapi.pid"
 )
 
-# 2. Start Laravel Web Dashboard on 127.0.0.1:8010
+# 2. Start Laravel Web Dashboard on 127.0.0.1:8010 (direct php -S avoids artisan serve stdout Broken pipe)
 echo "[2/3] Menyalakan Laravel Dashboard (port 8010)..."
+(cd "$LARAVEL_DIR" && "$PHP_BIN" artisan config:clear >/dev/null 2>&1 || true)
 (
-    cd "$LARAVEL_DIR"
+    cd "$LARAVEL_DIR/public"
     nohup "$PHP_BIN" -d upload_max_filesize=100M -d post_max_size=100M -d max_execution_time=120 \
-        artisan serve --host=127.0.0.1 --port=8010 \
-        > "$LOG_DIR/laravel.log" 2>&1 &
+        -S 127.0.0.1:8010 "$MAC_DIR/router.php" \
+        </dev/null > "$LOG_DIR/laravel.log" 2>&1 &
     echo $! > "$PID_DIR/laravel.pid"
 )
 
