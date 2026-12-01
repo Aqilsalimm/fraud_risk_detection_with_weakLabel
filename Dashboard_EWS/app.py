@@ -1,4 +1,5 @@
 import os
+import time
 import joblib
 import sqlite3
 import pandas as pd
@@ -11,7 +12,7 @@ import requests
 import json
 from contextlib import asynccontextmanager
 from pathlib import Path
-from dotenv import load_dotenv
+from dotenv import load_dotenv, dotenv_values
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -392,14 +393,18 @@ def generate_gemini_commentary(
     this_path = Path(__file__).resolve().parent
     local_env = this_path / '.env'
     laravel_env = this_path.parent / 'ews_dashboard' / '.env'
-    if local_env.exists():
-        load_dotenv(dotenv_path=local_env, override=False)
-    if laravel_env.exists():
-        load_dotenv(dotenv_path=laravel_env, override=False)
 
-    api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
+    def _read_env_setting(key: str) -> str:
+        for env_file in (local_env, laravel_env):
+            if env_file.exists():
+                val = (dotenv_values(env_file).get(key) or "").strip()
+                if val:
+                    return val
+        return (os.getenv(key) or "").strip()
+
+    api_key = _read_env_setting("GEMINI_API_KEY")
     if not api_key:
-        print("Gemini commentary skipped: GEMINI_API_KEY is not configured.")
+        print("Gemini commentary skipped: GEMINI_API_KEY is not configured.", flush=True)
         return None
     
     # Build list of top drivers for prompt
@@ -460,7 +465,12 @@ Paragraf 3: Berikan rekomendasi langkah audit atau investigasi spesifik yang per
 
 Penting: Tulis secara profesional, padat, tanpa basa-basi pembuka/penutup, dan langsung berfokus pada substansi analisis laporan keuangan dalam bahasa Indonesia yang baik dan benar."""
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    configured_model = _read_env_setting("GEMINI_MODEL")
+    candidate_models = []
+    for m in (configured_model, "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"):
+        if m and m not in candidate_models:
+            candidate_models.append(m)
+
     headers = {"Content-Type": "application/json"}
     payload = {
         "contents": [{
@@ -473,22 +483,36 @@ Penting: Tulis secara profesional, padat, tanpa basa-basi pembuka/penutup, dan l
             "maxOutputTokens": 8192
         }
     }
-    
-    try:
-        response = requests.post(url, headers=headers, json=payload, timeout=30)
-        if response.status_code == 200:
-            res_json = response.json()
-            candidates = res_json.get("candidates") or []
-            if candidates and candidates[0].get("content", {}).get("parts"):
-                return candidates[0]["content"]["parts"][0]["text"].strip()
-            print("Gemini API returned empty candidates payload.")
-            return None
-        else:
-            print(f"Gemini API Error (HTTP {response.status_code}): {response.text[:300]}")
-            return None
-    except Exception as e:
-        print(f"Exception during Gemini Commentary generation: {e}")
-        return None
+
+    deadline = time.monotonic() + 24.0
+    for model_name in candidate_models:
+        remaining = deadline - time.monotonic()
+        if remaining <= 1.0:
+            break
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+        try:
+            response = requests.post(url, headers=headers, json=payload, timeout=min(15, max(1, int(remaining))))
+            if response.status_code == 200:
+                res_json = response.json()
+                candidates = res_json.get("candidates") or []
+                parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
+                text_parts = [p["text"] for p in parts if not p.get("thought") and isinstance(p.get("text"), str)]
+                if not text_parts:
+                    text_parts = [p["text"] for p in parts if isinstance(p.get("text"), str)]
+                commentary = "\n".join(tp.strip() for tp in text_parts if tp and tp.strip()).strip()
+                if commentary:
+                    print(f"Gemini commentary generated via {model_name}.", flush=True)
+                    return commentary
+                print(f"Gemini API [{model_name}] returned empty candidates payload.", flush=True)
+            else:
+                err_snippet = response.text[:300]
+                print(f"Gemini API Error [{model_name}] (HTTP {response.status_code}): {err_snippet}", flush=True)
+                if response.status_code in (400, 403) and "API_KEY_INVALID" in response.text:
+                    break
+        except Exception as e:
+            print(f"Exception during Gemini Commentary [{model_name}]: {e}", flush=True)
+
+    return None
 
 @app.get("/")
 def read_root():

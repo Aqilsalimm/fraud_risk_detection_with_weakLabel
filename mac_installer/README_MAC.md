@@ -52,8 +52,10 @@ bash mac_installer/install-mac.sh
 Buka file `.env` di folder proyek (`~/EWS-Fraud-Detection/ews_dashboard/.env`), lalu isi kunci Google AI Studio Anda:
 ```env
 GEMINI_API_KEY="AIza..."
+# Opsional (default: gemini-3.5-flash-lite dengan fallback otomatis):
+GEMINI_MODEL="gemini-3.5-flash-lite"
 ```
-Setelah itu restart aplikasi lewat `Stop-EWS.command` lalu `Start-EWS.command`.
+Setelah itu restart aplikasi lewat `Stop-EWS.command` lalu `Start-EWS.command`. Jika komentar AI belum muncul, periksa pesan respons API Gemini di `~/EWS-Fraud-Detection/mac_installer/logs/fastapi.log`.
 
 ---
 
