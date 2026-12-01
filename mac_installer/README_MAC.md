@@ -25,7 +25,7 @@ bash mac_installer/install-mac.sh
 ```
 
 ### Yang Otomatis Dikerjakan oleh Installer:
-1. Memasang **Homebrew** (jika belum ada) beserta `git`, `php`, `composer`, `node`, `python@3.12`, dan `libomp` (wajib untuk XGBoost di Apple Silicon).
+1. Memasang **Homebrew** (jika belum ada) beserta `git`, `php@8.4`, `composer`, `node`, `python@3.12`, dan `libomp` (wajib untuk XGBoost di Apple Silicon).
 2. Meng-clone repository ke `~/EWS-Fraud-Detection` (bila dijalankan langsung lewat `curl`).
 3. Membuat Python virtual environment di `Dashboard_EWS/.venv` dan menginstal dependensi dari `mac_installer/requirements-mac.txt`.
 4. Mengonfigurasi `ews_dashboard/.env` agar memakai **SQLite** (`database/database.sqlite`) dan **FastAPI lokal** (`http://127.0.0.1:8000`).
@@ -58,6 +58,7 @@ Setelah itu restart aplikasi lewat `Stop-EWS.command` lalu `Start-EWS.command`.
 ---
 
 ## Troubleshooting Ringkas di macOS
+- **Error `composer.lock` / PHP 8.6.0 (`nette/schema`, `nette/utils`, `sabberworm/php-css-parser`, `dompdf/php-svg-lib` butuh PHP 8.1–8.5):** Formula rolling `php` di Homebrew memasang PHP 8.6.0, sedangkan paket Laravel + DomPDF saat ini mendukung PHP 8.3–8.5. Jalankan ulang perintah instalasi 1-baris di atas (`curl -fsSL ... | bash`) — installer terbaru sudah otomatis memasang dan mengunci `php@8.4` untuk Composer maupun Laravel.
 - **Popup macOS Gatekeeper saat double-click `.command`:** Klik kanan pada `Start-EWS.command` → pilih **Open** → klik **Open** sekali saja (atau jalankan `xattr -dr com.apple.quarantine ~/Desktop/*.command`).
 - **Port 8000 atau 8010 bentrok:** Jalankan `Stop-EWS.command` terlebih dahulu untuk menutup proses lama.
 - **OCR PDF hasil scan (opsional):** Jika ingin fallback OCR aktif untuk PDF gambar/scan, jalankan `brew install tesseract tesseract-lang`.

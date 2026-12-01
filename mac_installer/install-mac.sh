@@ -50,7 +50,7 @@ fi
 ok "Homebrew siap: $(brew --prefix)"
 
 # 2. Install native runtime dependencies via Homebrew
-BREW_PKGS=(git php composer node python@3.12 libomp)
+BREW_PKGS=(git php@8.4 composer node python@3.12 libomp)
 info "Memeriksa dependensi macOS via Homebrew (${BREW_PKGS[*]})..."
 for pkg in "${BREW_PKGS[@]}"; do
     if brew list --formula "$pkg" >/dev/null 2>&1; then
@@ -61,12 +61,20 @@ for pkg in "${BREW_PKGS[@]}"; do
     fi
 done
 
+# Pin php@8.4 explicitly (Homebrew rolling 'php' may install 8.6+, which breaks composer.lock bounds 8.1-8.5)
+PHP_PREFIX="$(brew --prefix php@8.4)"
+PHP_BIN="$PHP_PREFIX/bin/php"
+if [[ ! -x "$PHP_BIN" ]]; then
+    fail "PHP 8.4 tidak ditemukan di $PHP_BIN"
+fi
+export PATH="$PHP_PREFIX/bin:$PHP_PREFIX/sbin:$PATH"
+
 # Ensure python@3.12 binary is discoverable
 PY312_BIN="$(brew --prefix python@3.12)/bin/python3.12"
 if [[ ! -x "$PY312_BIN" ]]; then
     PY312_BIN="$(command -v python3.12 || command -v python3)"
 fi
-ok "PHP: $(php -v | head -n 1)"
+ok "PHP: $("$PHP_BIN" -v | head -n 1)"
 ok "Python: $($PY312_BIN --version)"
 ok "Node: $(node -v)"
 
@@ -121,7 +129,28 @@ ok "Lingkungan Python ML siap."
 # 5. Setup Laravel + SQLite (Tanpa Docker & Tanpa MySQL)
 info "Menginstal dependensi PHP Composer..."
 cd "$LARAVEL_DIR"
-composer install --no-interaction --prefer-dist
+COMPOSER_PREFIX="$(brew --prefix composer 2>/dev/null || true)"
+COMPOSER_PHAR=""
+if [[ -n "$COMPOSER_PREFIX" && -d "$COMPOSER_PREFIX/" ]]; then
+    COMPOSER_PHAR="$(find "$COMPOSER_PREFIX/" -maxdepth 3 -name 'composer*.phar' -type f 2>/dev/null | head -n 1 || true)"
+fi
+if [[ -z "$COMPOSER_PHAR" ]]; then
+    for candidate in "$COMPOSER_PREFIX/bin/composer" "$(command -v composer 2>/dev/null || true)"; do
+        if [[ -n "$candidate" && -f "$candidate" ]]; then
+            if head -n 1 "$candidate" 2>/dev/null | grep -qi 'php'; then
+                COMPOSER_PHAR="$candidate"
+                break
+            fi
+        fi
+    done
+fi
+if [[ -n "$COMPOSER_PHAR" ]]; then
+    info "Menjalankan Composer dengan PHP 8.4 ($PHP_BIN $COMPOSER_PHAR)..."
+    "$PHP_BIN" "$COMPOSER_PHAR" install --no-interaction --prefer-dist
+else
+    info "Menjalankan Composer via PATH ($PHP_PREFIX/bin)..."
+    composer install --no-interaction --prefer-dist
+fi
 
 SQLITE_DB="$LARAVEL_DIR/database/database.sqlite"
 mkdir -p "$LARAVEL_DIR/database"
@@ -181,22 +210,22 @@ env_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
 PYEOF
 
 if ! grep -q '^APP_KEY=base64:' "$LARAVEL_DIR/.env"; then
-    php artisan key:generate --force
+    "$PHP_BIN" artisan key:generate --force
 fi
 
 info "Menjalankan migrasi database SQLite..."
-php artisan migrate --force
+"$PHP_BIN" artisan migrate --force
 
 RECORD_COUNT="$("$VENV_PY" -c "import sqlite3; c=sqlite3.connect('$SQLITE_DB'); print(c.execute('SELECT COUNT(*) FROM ews_records').fetchone()[0])" 2>/dev/null || echo 0)"
 if [[ "${RECORD_COUNT:-0}" -eq 0 || "${FORCE_SEED:-0}" -eq 1 ]]; then
     info "Mengisi data awal EWS (1.633 emiten-tahun + akun admin) ke SQLite..."
-    php artisan db:seed --force
+    "$PHP_BIN" artisan db:seed --force
 else
     ok "Database SQLite sudah berisi $RECORD_COUNT baris ews_records (melewati seed ulang)."
 fi
 
-php artisan storage:link >/dev/null 2>&1 || true
-php artisan optimize:clear
+"$PHP_BIN" artisan storage:link >/dev/null 2>&1 || true
+"$PHP_BIN" artisan optimize:clear
 
 # 6. Build Frontend Vue 3 + Tailwind CSS
 info "Membangun aset frontend (npm install && npm run build)..."

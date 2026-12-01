@@ -4,6 +4,24 @@ set -euo pipefail
 # Ensure Homebrew binaries are on PATH even when launched from Finder double-click
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 
+# Prefer Homebrew PHP 8.4 (avoid PHP 8.6+ incompatibility with composer.lock)
+PHP_BIN=""
+for candidate in \
+    "/opt/homebrew/opt/php@8.4/bin/php" \
+    "/usr/local/opt/php@8.4/bin/php" \
+    "/opt/homebrew/opt/php@8.5/bin/php" \
+    "/usr/local/opt/php@8.5/bin/php" \
+    "/opt/homebrew/opt/php@8.3/bin/php" \
+    "/usr/local/opt/php@8.3/bin/php"; do
+    if [[ -x "$candidate" ]]; then
+        PHP_BIN="$candidate"
+        break
+    fi
+done
+if [[ -z "$PHP_BIN" ]]; then
+    PHP_BIN="$(command -v php)"
+fi
+
 # Resolve real script directory (handles Desktop symlinks cleanly on macOS)
 REAL_SCRIPT="$(python3 -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$0")"
 MAC_DIR="$(cd "$(dirname "$REAL_SCRIPT")" && pwd)"
@@ -44,7 +62,7 @@ echo "[1/3] Menyalakan FastAPI ML Server (port 8000)..."
 echo "[2/3] Menyalakan Laravel Dashboard (port 8010)..."
 (
     cd "$LARAVEL_DIR"
-    nohup php -d upload_max_filesize=100M -d post_max_size=100M -d max_execution_time=120 \
+    nohup "$PHP_BIN" -d upload_max_filesize=100M -d post_max_size=100M -d max_execution_time=120 \
         artisan serve --host=127.0.0.1 --port=8010 \
         > "$LOG_DIR/laravel.log" 2>&1 &
     echo $! > "$PID_DIR/laravel.pid"
